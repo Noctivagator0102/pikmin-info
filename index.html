@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>皮克敏情報站</title>
+<meta name="claude:search" content="Pikmin Bloom event tracker: a continuous horizontal event timeline, event cards with one-tap coordinate copying, daily and weekly postcard spot picks from player shares, and a favorites folder grouped by mushroom, flower and exploration spots. Cream and leaf-green game-guide look made for a tablet home screen.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="皮克敏情報站">
+<meta name="theme-color" content="#f6f1e3">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly expedition notebook for a daily walker, calm and quick to scan
+   IDEA: a field guide on cream paper — pill tabs, rounded pocket cards, red "days left" ink
+   PICTURE: the continuous timeline with the month bar on top and a red triangle for today
+   COLOUR and TYPE: cream paper, leaf green, mustard month bar, violet community day, red countdowns; M PLUS Rounded + Noto Sans TC
+   LAYOUT: header + timeline → pill tabs → card grid, single column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e3,#14180f);--card:light-dark(#fffdf6,#1d2318);--soft:light-dark(#f1ead6,#262d1f);--ink:light-dark(#2b2a20,#ece9dc);--mut:light-dark(#7a7563,#a6a08b);--g:light-dark(#3f8f3a,#5fae58);--gs:light-dark(#e3efd9,#2a3a24);--y:#e0ae2a;--v:#7b4fb8;--pk:#e58fb6;--r:light-dark(#d0463b,#ff7a6e);--line:light-dark(#e6dcc3,#323a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.r{font-family:"M PLUS Rounded 1c","Noto Sans TC",sans-serif}
+button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+svg.i{width:18px;height:18px;flex:none;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+ <symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="8" r="2"/><path d="M12 4a2 2 0 0 1 0 0M12 10v11M9 15c-2 0-3-1.5-3-3 2 0 3 1.5 3 3zM15 13c2 0 3-1.5 3-3-2 0-3 1.5-3 3z"/><circle cx="12" cy="8" r="4.5"/></symbol>
+ <symbol id="mush" viewBox="0 0 24 24"><path d="M4 12a8 7 0 0 1 16 0z"/><path d="M9.5 12v5a2.5 2.5 0 0 0 5 0v-5"/><circle cx="9" cy="8.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+ <symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5-5"/></symbol>
+ <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<style>
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:22px}
+.hd h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.05;font-weight:800}
+.upd{font-size:13px;color:var(--mut);margin-top:4px}
+.refresh{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:700}
+.tlbox{margin-top:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
+.tl{position:relative}
+.mh{position:absolute;top:0;font:700 15px/1 "M PLUS Rounded 1c",sans-serif;padding-left:6px;white-space:nowrap}
+.dn{position:absolute;top:26px;font-size:13px;color:var(--mut);text-align:center}
+.mline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.trk{position:absolute;left:0;right:0;height:10px;border-radius:99px;background:var(--soft)}
+.bar{position:absolute;height:10px;border-radius:99px;background:var(--g)}
+.bar.k-month{background:var(--y)}.bar.k-cd{background:var(--v);z-index:2}.bar.k-mush{background:var(--pk);z-index:1}.bar.k-blank{background:transparent;border:1.5px dashed var(--mut);box-sizing:border-box}.bar.k-ended{background:var(--mut);opacity:.5}
+.lab{position:absolute;font-size:14px;white-space:nowrap;display:flex;gap:8px;align-items:baseline}
+.lab b{font-weight:700}.lab .dt{color:var(--g);font-weight:700}.lab .left{color:var(--r);font-size:13px}
+.lab.dim{color:var(--mut)}
+.today{position:absolute;z-index:3;text-align:center;font:700 13px/1 "Noto Sans TC",sans-serif;color:var(--r);transform:translateX(-50%);white-space:nowrap}
+.today::after{content:"";display:block;margin:4px auto 0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--r)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:9px;margin-right:6px;vertical-align:1px}
+</style>
+<header class="wrap">
+ <div class="hd">
+  <div><h1>皮克敏情報站</h1><div class="upd" id="upd">載入中…</div></div>
+  <button class="refresh" id="refresh"><svg class="i"><use href="#ref"/></svg>更新情報</button>
+ </div>
+ <div class="tlbox" id="tlbox"><div class="tl" id="tl"></div></div>
+ <div class="legend"><span><i style="background:var(--y)"></i>當月主活動</span><span><i style="background:var(--v)"></i>社群日</span><span><i style="background:var(--pk)"></i>巨大蘑菇</span><span><i style="background:var(--g)"></i>地區活動</span></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:99px;background:var(--card);border:1px solid var(--line);max-width:640px;margin:0 auto}
+.tab{min-height:44px;border:0;border-radius:99px;background:transparent;color:var(--g);font:700 16px/1 "M PLUS Rounded 1c",sans-serif;display:flex;align-items:center;justify-content:center;gap:4px}
+.tab[aria-selected=true]{background:var(--g);color:#fff}
+.tab .st{fill:var(--y);stroke:var(--y)}
+main{padding-bottom:40px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.sec h2{margin:0;font-size:24px;font-weight:800}.sec span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 var(--line)}
+.card h3{margin:0;font-size:21px;line-height:1.3;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap;background:var(--gs);color:var(--g)}
+.chip.st{background:light-dark(#fbe3df,#3a2421);color:var(--r)}.chip.soon{background:light-dark(#ece3f7,#2e2540);color:var(--v)}.chip.end{background:var(--soft);color:var(--mut)}
+.chip.gold{background:light-dark(#f8ebc4,#3b3218);color:light-dark(#8a6510,#e9c25a)}.chip.pc{background:light-dark(#ece3f7,#2e2540);color:var(--v)}
+.where{font-size:14px;color:var(--mut);display:flex;gap:4px;align-items:center}
+.date{color:var(--g);font-weight:700;display:flex;gap:6px;align-items:center}
+.sub{font-size:14px;color:var(--mut);margin-top:-6px}
+.txt{font-size:15px;line-height:1.6}
+.cd{font-size:14px;font-weight:700;color:var(--r);background:light-dark(#fbe3df,#3a2421);border-radius:12px;padding:8px 12px}
+.cbox{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cbox .t{font-size:13px;font-weight:700;color:var(--mut)}
+.mono{font:15px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.big{min-height:48px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.ghost{text-decoration:none;min-height:40px;border:2px solid var(--g);border-radius:99px;background:transparent;color:var(--g);font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:0 18px;align-self:flex-start}
+hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.done{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}.done input{width:22px;height:22px;accent-color:var(--g)}
+a.lnk{color:var(--g);font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:22px;color:var(--mut);text-align:center}
+.miss{font-size:14px;color:var(--mut)}
+.card.isdone{filter:grayscale(1);opacity:.6}
+.note{font-size:13px;line-height:1.5;color:var(--mut);margin-top:-4px;display:grid;gap:2px}
+.chip.pca{background:var(--v);color:#fff}
+.more summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}.more summary::-webkit-details-marker{display:none}
+.moretxt{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}.moretxt[hidden]{display:none}
+</style>
+<nav class="tabs wrap" aria-label="分頁"><div class="seg" role="tablist">
+ <button class="tab" role="tab" data-t="events">活動</button>
+ <button class="tab" role="tab" data-t="today">今日推薦</button>
+ <button class="tab" role="tab" data-t="week">本週推薦</button>
+ <button class="tab" role="tab" data-t="fav"><svg class="i st"><use href="#star"/></svg>收藏</button>
+</div></nav>
+
+<style>
+.pick{padding:0;overflow:hidden;gap:0}
+.pick .ph{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 18px;background:var(--soft);font:700 14px/1 "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.pick .pb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.src{font-size:13px;font-weight:700;color:var(--r)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);display:inline-grid;place-items:center;color:var(--mut);text-decoration:none}
+.ib.on{color:var(--y)}.ib.on svg{fill:var(--y)}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 14px}
+.mini{padding:16px}.mini h3{font-size:18px}.mini .txt{font-size:14px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.form{display:grid;gap:12px}
+.form input{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:4px}
+.pm{display:flex;gap:6px}.pm button{width:48px;flex:none;border:0;border-radius:14px;background:var(--soft);font-weight:800;color:var(--g)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.types button{min-height:44px;border:0;border-radius:99px;background:var(--soft);color:var(--g);font-weight:700;display:flex;gap:4px;align-items:center;justify-content:center}
+.types button[aria-pressed=true]{background:var(--g);color:#fff}
+.gh{display:flex;gap:6px;align-items:center;font:800 19px/1 "M PLUS Rounded 1c",sans-serif;color:var(--g);margin:24px 0 12px}.gh small{font:500 13px "Noto Sans TC";color:var(--mut)}
+textarea{width:100%;min-height:90px;border:0;border-radius:14px;background:var(--soft);font:13px/1.4 ui-monospace,monospace;padding:10px;color:inherit}
+.disc{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:32px;padding-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+@media(max-width:600px){.card h3{font-size:19px}.tab{font-size:15px}}
+</style>
+<main class="wrap" id="main"><div class="empty">載入資料中…</div></main>
+<div class="wrap"><p class="disc">活動日期與內容可能變動，請以遊戲內公告為準；座標位置會隨遊戲更新，請以遊戲內顯示為準。推薦點座標來自玩家分享，類別未標明者預設為花點。</p></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const now=new Date(),T=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const DAY=864e5,diff=(a,b)=>Math.round((b-a)/DAY),md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const ic=(n,c="")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
+const TI={"菇點":"mush","花點":"flower","探測":"radar"};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let D=null,done=store.get("pk_done",[]),favs=store.get("pk_favs",[]),ftype="花點";
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1500)};
+async function copy(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+ toast(ok?"已複製！":"請長按座標手動複製");if(ok&&btn&&btn.classList.contains("big")){const h=btn.innerHTML;btn.innerHTML=ic("ok")+"已複製！";setTimeout(()=>btn.innerHTML=h,1500)}}
+const status=e=>{const s=pd(e.start),en=pd(e.end);if(T>en)return diff(en,T)<=3?"ended":"gone";if(T<s)return"soon";return"on"};
+const chipOf=e=>{const st=status(e),en=pd(e.end),s=pd(e.start);return st==="ended"?`<span class="chip end">已結束</span>`:st==="soon"?`<span class="chip soon">${diff(T,s)} 天後開始</span>`:`<span class="chip st">進行中・還剩 ${diff(T,en)} 天</span>`};
+
+/* ---------- 時間軸（連續橫向） ---------- */
+function drawTL(){
+ const R0=pd(D.range[0]),R1=pd(D.range[1]),n=diff(R0,R1)+1,W=Math.max(22,Math.min(30,Math.round(($("#tlbox").clientWidth||700)/32)));
+ const x=d=>Math.max(0,Math.min(n,diff(R0,d)))*W;
+ let h="";
+ // 日期列：月份＋每 5 天一個日期
+ for(let i=0;i<n;i++){const d=new Date(R0.getTime()+i*DAY);
+  if(d.getDate()===1||i===0)h+=`<div class="mh" style="left:${i*W}px">${d.getFullYear()}年${d.getMonth()+1}月</div><div class="mline" style="left:${i*W}px;top:22px"></div>`;
+  if(d.getDate()%5===1&&d.getDate()<31)h+=`<div class="dn" style="left:${i*W}px;width:${W}px">${d.getDate()}</div>`}
+ // 第一列：當月主活動（線在上、文字在下；社群日與巨菇疊在同一條，用顏色表示）
+ const ty=72;h+=`<div class="trk" style="top:${ty}px;width:${n*W}px"></div>`;
+ D.main.forEach(m=>{const l=x(pd(m.start)),r=x(new Date(pd(m.end).getTime()+DAY));h+=`<div class="bar k-${esc(m.kind)}" style="top:${ty}px;left:${l}px;width:${Math.max(r-l,4)}px" title="${esc(m.label)}"></div>`});
+ D.main.filter(m=>m.kind==="month"||m.kind==="blank").forEach(m=>{const s=pd(m.start),e=pd(m.end);const sub=m.kind==="month"?D.main.filter(k=>k.kind==="cd"&&pd(k.start)>=s&&pd(k.start)<=e).map(k=>` <span style="color:var(--v);font-weight:700">・社群日 ${md(pd(k.start))}–${md(pd(k.end))}</span>`).join(""):"";
+  h+=`<div class="lab${m.kind==="blank"?" dim":""}" style="top:${ty+16}px;left:${x(s)}px">${m.kind==="month"?`<span class="dt">${md(s)}–${md(e)}</span><b>${esc(m.label)}</b>${sub}`:esc(m.label)}</div>`});
+ if(T>=R0&&T<=R1)h+=`<div class="today" style="left:${diff(R0,T)*W+W/2}px;top:${ty-24}px">今天</div>`;
+ let y=ty+56;
+ // 其餘活動：長的線排最上面，短的依長度與開始日期往下排；有空位就塞進同一條時間線（線＋文字都不重疊，留 24px 間距），線在上、文字在下
+ const cv=document.createElement("canvas").getContext("2d");cv.font='700 14px "Noto Sans TC",sans-serif';
+ const lanes=[];
+ const span=e=>x(new Date(pd(e.end).getTime()+DAY))-x(pd(e.start)); // 在畫面範圍內的長度
+ D.events.filter(e=>status(e)!=="gone").sort((a,b)=>span(b)-span(a)||pd(a.start)-pd(b.start)).forEach(e=>{const s=pd(e.start),en=pd(e.end),l=x(s),r=x(new Date(en.getTime()+DAY)),st=status(e);
+  const tag=st==="ended"?"已結束":st==="soon"?diff(T,s)+" 天後":"還剩 "+diff(T,en)+" 天";
+  const lw=cv.measureText(`${md(s)}–${md(en)}  ${e.short||e.name}  ${tag}`).width+24;
+  const lx=Math.max(0,Math.min(l,n*W-lw)),from=Math.min(l,lx),to=Math.max(r,lx+lw)+24;
+  let L=lanes.findIndex(v=>v<=from);if(L<0){L=lanes.length;lanes.push(0)}lanes[L]=to;
+  const yy=y+L*52;
+  h+=`<div class="bar${st==="ended"?" k-ended":""}" style="top:${yy}px;left:${l}px;width:${Math.max(r-l,6)}px"></div>
+  <div class="lab${st==="ended"?" dim":""}" style="top:${yy+16}px;left:${lx}px"><span class="dt">${md(s)}–${md(en)}</span><b>${esc(e.short||e.name)}</b><span class="left">${tag}</span></div>`});
+ for(let i=0;i<lanes.length;i++)h=`<div class="trk" style="top:${y+i*52}px;width:${n*W}px"></div>`+h;
+ y+=lanes.length*52;
+ const tl=$("#tl");tl.innerHTML=h;tl.style.width=n*W+"px";tl.style.height=y+"px";
+ const bx=$("#tlbox"),tx=diff(R0,T)*W;bx.scrollLeft=tx>bx.clientWidth-120?tx-120:0;
+}
+
+/* ---------- 活動資訊卡 ---------- */
+const tagChip=t=>`<span class="chip ${t==="金盆"?"gold":t==="限定明信片"?"pc":t==="明信片活動"?"pca":""}">${esc(t)}</span>`;
+function evCard(e){
+ const cs=e.coords||[];
+ const coord=cs.length?`<div class="cbox"><div class="t">${cs.length} 個座標${e.coordNote?"・"+esc(e.coordNote.split("，")[0]):""}</div><div class="mono">${esc(cs[0].c)}</div>
+  <button class="big" data-copy="${esc(cs.map(c=>c.c).join("\n"))}">${ic("copy")}一鍵複製${cs.length>1?"全部 "+cs.length+" 個座標":"座標"}</button></div>`
+  :e.noCoordNeeded?`<div class="miss">線上活動，不需要座標。</div>`
+  :`<div class="row"><span class="miss">尚未找到座標</span><a class="ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent((e.short||e.name)+" 皮克敏 特殊地點 座標 site:threads.com")}">${ic("ext")}尋找座標</a></div>`;
+ const isD=done.includes(e.id);
+ return`<article class="card${isD?" isdone":""}"><div class="row">${chipOf(e)}<span class="where">${ic("pin")}${esc(e.where)}</span></div>
+ <h3>${esc(e.short||e.name)}</h3><div class="date">${ic("cal")}${esc(md(pd(e.start)))} – ${esc(md(pd(e.end)))}</div>
+ <div class="row">${e.tags.map(tagChip).join("")}</div>
+ ${e.note?`<div class="note">${(Array.isArray(e.note)?e.note:[e.note]).map(t=>`<div>${esc(t)}</div>`).join("")}</div>`:""}
+ ${e.cd?`<div class="cd">可重複領獎：${esc(e.cd)}</div>`:""}
+ ${coord}
+ <div class="foot"><label class="done"><input type="checkbox" data-done="${esc(e.id)}"${isD?" checked":""}>已完成</label>
+ <details class="more"><summary class="lnk">詳細</summary></details></div>
+ <div class="moretxt" hidden><div class="sub" style="margin:0">${esc(e.name)}・${esc(e.tz)}</div><div class="txt">${esc(e.detail)}</div><a class="lnk" href="${esc(e.src)}" target="_blank" rel="noopener">${ic("ext")}活動來源</a></div></article>`}
+function evView(){const o={on:0,soon:1,ended:2};
+ const L=D.events.filter(e=>{const st=status(e);if(st==="gone")return false;if(done.includes(e.id)&&st==="ended")return false;return true}) // 已完成的等活動結束才清除
+  .sort((a,b)=>(done.includes(a.id)-done.includes(b.id))||o[status(a)]-o[status(b)]||pd(a.end)-pd(b.end));
+ const left=L.filter(e=>!done.includes(e.id)).length;
+ return`<div class="sec"><h2>活動資訊</h2><span>${left} 個待完成・每週五更新</span></div>${L.length?`<div class="grid">${L.map(evCard).join("")}</div>`:`<div class="empty">目前沒有活動</div>`}`}
+
+/* ---------- 推薦 ---------- */
+const isFav=c=>favs.some(f=>f.c===c);
+const gmap=c=>`https://www.google.com/maps?q=${encodeURIComponent(c.replace(/\s/g,""))}`;
+const favBtn=s=>`<button class="ib${isFav(s.c)?" on":""}" aria-label="收藏" aria-pressed="${isFav(s.c)}" data-fav="${esc(JSON.stringify({n:s.n,c:s.c,t:s.t||"花點",where:s.where||"",d:s.d||"",url:s.url||""}))}">${ic("star")}</button>`;
+function bigPick(s,i){const t=s.t||"花點";return`<article class="card pick"><div class="ph">今日第 ${i+1} 名<span>${favBtn(s)}</span></div><div class="pb">
+ <div class="row"><span class="chip">${ic(TI[t]||"flower")}${esc(t)}</span></div> <h3>${esc(s.n)}</h3><div class="where">${ic("pin")}${esc(s.where)}</div><div class="txt">${esc(s.d)}</div>
+ <div class="cl"><span class="mono">${esc(s.c)}</span><button class="ib" aria-label="複製座標" data-copy="${esc(s.c)}">${ic("copy")}</button></div>
+ <a class="lnk" href="${esc(s.url)}" target="_blank" rel="noopener">${ic("ext")}看原串（含明信片照片）</a></div></article>`}
+function miniPick(s,del){const t=s.t||"花點";return`<article class="card mini"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h3>${esc(s.n)}</h3>${del?`<button class="ib" style="color:var(--r)" aria-label="刪除" data-del="${esc(s.c)}">${ic("trash")}</button>`:`<span class="chip">${ic(TI[t]||"flower")}${esc(t)}</span>`}</div>
+ ${s.where||s.d?`<div class="txt">${esc([s.where,s.d].filter(Boolean).join("・"))}</div>`:""}
+ <div class="foot"><span class="mono">${esc(s.c)}</span><span class="row" style="flex-wrap:nowrap">${del?"":favBtn(s)}<button class="ib" aria-label="複製座標" data-copy="${esc(s.c)}">${ic("copy")}</button><a class="ib" aria-label="在地圖開啟" href="${esc(s.url||gmap(s.c))}" target="_blank" rel="noopener">${ic("ext")}</a></span></div></article>`}
+function todayView(){const k=iso(T),e=D.daily.find(d=>d.date===k);
+ return`<div class="sec"><h2>今日推薦</h2><span>${T.getFullYear()}/${md(T)}・人氣菇點／花點／探測點・永不重複</span></div>${e?`<div class="grid">${e.spots.map(bigPick).join("")}</div>`:`<div class="empty">今天的推薦還沒排進來，週五更新後就會補上。</div>`}`}
+function weekView(){const w=[...D.weekly].filter(x=>pd(x.week)<=T).sort((a,b)=>pd(b.week)-pd(a.week))[0];
+ return`<div class="sec"><h2>本週推薦</h2><span>${w?`${md(pd(w.week))} 起這一週・每週五換一批`:""}</span></div>${w?`<div class="grid">${w.spots.map(s=>miniPick(s)).join("")}</div>`:`<div class="empty">本週推薦還沒排進來。</div>`}`}
+
+/* ---------- 收藏 ---------- */
+function favView(){
+ const groups=["菇點","花點","探測"].map(g=>{const it=favs.filter(f=>f.t===g);return`<div class="gh">${ic(TI[g])}${g}<small>${it.length} 個</small></div>${it.length?`<div class="grid">${it.map(f=>miniPick(f,true)).join("")}</div>`:`<div class="empty">還沒有收藏${g}</div>`}`}).join("");
+ return`<div class="sec"><h2>收藏</h2></div><article class="card" style="max-width:560px"><h3 style="font-size:18px">自己新增收藏點</h3><form class="form" id="ff">
+ <input id="fn" placeholder="名稱（例：大安森林公園）" required>
+ <div class="two"><label>緯度<span class="pm"><input id="fla" inputmode="decimal" placeholder="25.0330" required><button type="button" class="sg" data-for="fla" aria-label="切換正負號">+</button></span></label>
+ <label>經度<span class="pm"><input id="flo" inputmode="decimal" placeholder="121.5654" required><button type="button" class="sg" data-for="flo" aria-label="切換正負號">+</button></span></label></div>
+ <div class="types">${["菇點","花點","探測"].map(t=>`<button type="button" data-type="${t}" aria-pressed="${t===ftype}">${ic(TI[t])}${t}</button>`).join("")}</div>
+ <button class="big" type="submit">${ic("plus")}加入收藏</button></form></article>
+ ${groups}
+ <details style="margin-top:28px"><summary class="lnk">備份／還原收藏</summary><p class="miss">收藏只存在這台平板。換裝置前先複製備份，貼到另一台的這裡還原。</p>
+ <button class="ghost" data-copy="${esc(JSON.stringify(favs))}">${ic("copy")}複製備份</button><p></p><textarea id="imp" placeholder="貼上備份文字"></textarea><button class="ghost" id="impb">還原</button></details>`}
+
+/* ---------- 分頁與事件 ---------- */
+const TABS=["events","today","week","fav"];
+function show(t){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+ if(!D)return;$("#main").innerHTML=t==="events"?evView():t==="today"?todayView():t==="week"?weekView():favView();
+ if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
+const cur=()=>TABS.includes(location.hash.slice(1))?location.hash.slice(1):"events";
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+window.addEventListener("hashchange",()=>show(cur()));
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.copy!==undefined)copy(b.dataset.copy,b);
+ if(b.dataset.fav){const f=JSON.parse(b.dataset.fav);favs=isFav(f.c)?favs.filter(x=>x.c!==f.c):[...favs,f];store.set("pk_favs",favs);const on=isFav(f.c);document.querySelectorAll(`[data-fav]`).forEach(x=>{try{if(JSON.parse(x.dataset.fav).c===f.c){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)}}catch(_){}});toast(on?"已加入收藏":"已取消收藏")}
+ if(b.dataset.del){favs=favs.filter(x=>x.c!==b.dataset.del);store.set("pk_favs",favs);show("fav");toast("已刪除")}
+ if(b.classList.contains("sg")){b.textContent=b.textContent==="+"?"−":"+"}
+ if(b.dataset.type){ftype=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.type===ftype))}
+ if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
+});
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("more")){const m=d.closest(".card").querySelector(".moretxt");if(m)m.hidden=!d.open;d.querySelector("summary").textContent=d.open?"收合":"詳細"}},true);
+document.addEventListener("change",ev=>{const c=ev.target;if(c.dataset&&c.dataset.done){const id=c.dataset.done;done=c.checked?[...new Set([...done,id])]:done.filter(x=>x!==id);store.set("pk_done",done);toast(c.checked?"已完成，活動結束後會自動清除":"已取消完成");show("events")}});
+document.addEventListener("submit",ev=>{if(ev.target.id!=="ff")return;ev.preventDefault();
+ const v=id=>{const n=parseFloat($("#"+id).value.replace(/^[+−-]/,""));const sg=document.querySelector(`.sg[data-for=${id}]`).textContent==="−"?-1:1;return isNaN(n)?NaN:sg*n};
+ const la=v("fla"),lo=v("flo");if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){toast("座標數字不對");return}
+ const c=`${la}, ${lo}`;if(isFav(c)){toast("這個座標已經收藏過");return}
+ favs=[...favs,{n:$("#fn").value.trim()||"未命名",c,t:ftype,where:"",d:"",url:""}];store.set("pk_favs",favs);show("fav");toast("已加入收藏")});
+
+async function load(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);D=await r.json();
+  $("#upd").textContent=`資料更新：${D.updated.replace(/^\d{4}-/,"").replace("-","/")}`;drawTL();show(cur())}
+ catch(e){$("#upd").textContent="資料載入失敗，請稍後按更新情報";$("#main").innerHTML=`<div class="empty">資料載入失敗（${esc(e.message)}）</div>`}}
+$("#refresh").addEventListener("click",()=>{toast("重新載入中…");load()});
+$("#tlbox").addEventListener("wheel",ev=>{const bx=ev.currentTarget;if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;const max=bx.scrollWidth-bx.clientWidth;if(max<=0)return;const dy=ev.deltaMode===1?ev.deltaY*40:ev.deltaMode===2?ev.deltaY*bx.clientWidth:ev.deltaY;ev.preventDefault();bx.scrollLeft=Math.max(0,Math.min(max,bx.scrollLeft+dy))},{passive:false});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&drawTL(),200)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&D){const n=new Date();if(n.getDate()!==T.getDate())location.reload()}});
+load();
+}
+</script>
+</body>
+</html>
