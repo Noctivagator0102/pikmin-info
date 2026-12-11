@@ -140,6 +140,9 @@ a.lnk{color:var(--g);font-size:14px;font-weight:700;text-decoration:none;display
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .types button{min-height:44px;border:0;border-radius:99px;background:var(--soft);color:var(--g);font-weight:700;display:flex;gap:4px;align-items:center;justify-content:center}
 .types button[aria-pressed=true]{background:var(--g);color:#fff}
+.addfav{max-width:none}
+@media(min-width:600px){.addfav .form{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:end;column-gap:16px}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
 .gh{display:flex;gap:6px;align-items:center;font:800 19px/1 "M PLUS Rounded 1c",sans-serif;color:var(--g);margin:24px 0 12px}.gh small{font:500 13px "Noto Sans TC";color:var(--mut)}
 textarea{width:100%;min-height:90px;border:0;border-radius:14px;background:var(--soft);font:13px/1.4 ui-monospace,monospace;padding:10px;color:inherit}
 .disc{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:32px;padding-top:14px}
@@ -217,9 +220,7 @@ function evCard(e){
  ${e.note?`<div class="note">${(Array.isArray(e.note)?e.note:[e.note]).map(t=>`<div>${esc(t)}</div>`).join("")}</div>`:""}
  ${e.cd?`<div class="cd">可重複領獎：${esc(e.cd)}</div>`:""}
  ${coord}
- <div class="foot"><label class="done"><input type="checkbox" data-done="${esc(e.id)}"${isD?" checked":""}>已完成</label>
- <details class="more"><summary class="lnk">詳細</summary></details></div>
- <div class="moretxt" hidden><div class="sub" style="margin:0">${esc(e.name)}・${esc(e.tz)}</div><div class="txt">${esc(e.detail)}</div><a class="lnk" href="${esc(e.src)}" target="_blank" rel="noopener">${ic("ext")}活動來源</a></div></article>`}
+ <div class="foot"><label class="done"><input type="checkbox" data-done="${esc(e.id)}"${isD?" checked":""}>已完成</label></div></article>`}
 function evView(){const o={on:0,soon:1,ended:2};
  const L=D.events.filter(e=>{const st=status(e);if(st==="gone")return false;if(done.includes(e.id)&&st==="ended")return false;return true}) // 已完成的等活動結束才清除
   .sort((a,b)=>(done.includes(a.id)-done.includes(b.id))||o[status(a)]-o[status(b)]||pd(a.end)-pd(b.end));
@@ -245,10 +246,10 @@ function weekView(){const w=[...D.weekly].filter(x=>pd(x.week)<=T).sort((a,b)=>p
 /* ---------- 收藏 ---------- */
 function favView(){
  const groups=["菇點","花點","探測"].map(g=>{const it=favs.filter(f=>f.t===g);return`<div class="gh">${ic(TI[g])}${g}<small>${it.length} 個</small></div>${it.length?`<div class="grid">${it.map(f=>miniPick(f,true)).join("")}</div>`:`<div class="empty">還沒有收藏${g}</div>`}`}).join("");
- return`<div class="sec"><h2>收藏</h2></div><article class="card" style="max-width:560px"><h3 style="font-size:18px">自己新增收藏點</h3><form class="form" id="ff">
+ return`<div class="sec"><h2>收藏</h2></div><article class="card addfav"><h3 style="font-size:18px">自己新增收藏點</h3><form class="form" id="ff">
  <input id="fn" placeholder="名稱（例：大安森林公園）" required>
- <div class="two"><label>緯度<span class="pm"><input id="fla" inputmode="decimal" placeholder="25.0330" required><button type="button" class="sg" data-for="fla" aria-label="切換正負號">+</button></span></label>
- <label>經度<span class="pm"><input id="flo" inputmode="decimal" placeholder="121.5654" required><button type="button" class="sg" data-for="flo" aria-label="切換正負號">+</button></span></label></div>
+ <input id="fc" placeholder="座標（例：25.0330, 121.5654）" autocomplete="off" aria-label="座標，緯度在前、經度在後" required>
+
  <div class="types">${["菇點","花點","探測"].map(t=>`<button type="button" data-type="${t}" aria-pressed="${t===ftype}">${ic(TI[t])}${t}</button>`).join("")}</div>
  <button class="big" type="submit">${ic("plus")}加入收藏</button></form></article>
  ${groups}
@@ -267,15 +268,14 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
  if(b.dataset.copy!==undefined)copy(b.dataset.copy,b);
  if(b.dataset.fav){const f=JSON.parse(b.dataset.fav);favs=isFav(f.c)?favs.filter(x=>x.c!==f.c):[...favs,f];store.set("pk_favs",favs);const on=isFav(f.c);document.querySelectorAll(`[data-fav]`).forEach(x=>{try{if(JSON.parse(x.dataset.fav).c===f.c){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)}}catch(_){}});toast(on?"已加入收藏":"已取消收藏")}
  if(b.dataset.del){favs=favs.filter(x=>x.c!==b.dataset.del);store.set("pk_favs",favs);show("fav");toast("已刪除")}
- if(b.classList.contains("sg")){b.textContent=b.textContent==="+"?"−":"+"}
  if(b.dataset.type){ftype=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.type===ftype))}
  if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
 });
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("more")){const m=d.closest(".card").querySelector(".moretxt");if(m)m.hidden=!d.open;d.querySelector("summary").textContent=d.open?"收合":"詳細"}},true);
 document.addEventListener("change",ev=>{const c=ev.target;if(c.dataset&&c.dataset.done){const id=c.dataset.done;done=c.checked?[...new Set([...done,id])]:done.filter(x=>x!==id);store.set("pk_done",done);toast(c.checked?"已完成，活動結束後會自動清除":"已取消完成");show("events")}});
 document.addEventListener("submit",ev=>{if(ev.target.id!=="ff")return;ev.preventDefault();
- const v=id=>{const n=parseFloat($("#"+id).value.replace(/^[+−-]/,""));const sg=document.querySelector(`.sg[data-for=${id}]`).textContent==="−"?-1:1;return isNaN(n)?NaN:sg*n};
- const la=v("fla"),lo=v("flo");if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){toast("座標數字不對");return}
+ const m=$("#fc").value.replace(/[−－]/g,"-").match(/[+-]?\d+(?:\.\d+)?/g)||[];
+ const la=m.length===2?parseFloat(m[0]):NaN,lo=m.length===2?parseFloat(m[1]):NaN;if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){toast("座標數字不對");return}
  const c=`${la}, ${lo}`;if(isFav(c)){toast("這個座標已經收藏過");return}
  favs=[...favs,{n:$("#fn").value.trim()||"未命名",c,t:ftype,where:"",d:"",url:""}];store.set("pk_favs",favs);show("fav");toast("已加入收藏")});
 
