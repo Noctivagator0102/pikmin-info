@@ -174,6 +174,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const ic=(n,c="")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
 const TI={"菇點":"mush","花點":"flower","探測":"radar"};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RESET="2026-12-14a";if(store.get("pk_reset","")!==RESET){store.set("pk_done",[]);store.set("pk_got",{});store.set("pk_reset",RESET)}
 let D=null,done=store.get("pk_done",[]),got=store.get("pk_got",{}),favs=store.get("pk_favs",[]),ftype="花點";
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1500)};
 async function copy(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
@@ -185,6 +186,8 @@ const status=e=>{const s=ES(e),en=EE(e);if(T>en)return diff(en,T)<=3?"ended":"go
 // 實際參加進度：每個座標點可勾「拿過了」
 const gotOf=e=>{const g=got[key(e)]||[];return(e.coords||[]).filter(c=>g.includes(c.c))};
 const prog=e=>{const n=(e.coords||[]).length;return n?gotOf(e).length/n:0};
+const nextNode=e=>status(e)==="soon"?ES(e):EE(e);
+const byNext=(a,b)=>nextNode(a)-nextNode(b)||prog(a)-prog(b)||(EE(a)-ES(a))-(EE(b)-ES(b));
 const isComp=e=>done.includes(key(e))||((e.coords||[]).length>0&&prog(e)===1);
 const chipOf=e=>{const st=status(e),en=EE(e),s=ES(e);return st==="ended"?`<span class="chip end">已結束</span>`:st==="soon"?`<span class="chip soon">${diff(T,s)} 天後開始</span>`:`<span class="chip st">進行中・還剩 ${diff(T,en)} 天</span>`};
 
@@ -205,11 +208,12 @@ function drawTL(){
   h+=`<div class="lab${m.kind==="blank"?" dim":""}" style="top:${ty+16}px;left:${x(s)}px">${m.kind==="month"?`<span class="dt">${md(s)}–${md(e)}</span><b>${esc(m.label)}</b>${sub}`:esc(m.label)}</div>`});
  if(T>=R0&&T<=R1)h+=`<div class="today" style="left:${diff(R0,T)*W+W/2}px;top:${ty-24}px">今天</div>`;
  let y=ty+56;
- // 其餘活動：只畫還有東西可拿的，最多 MAXL 條，放不下的收起來（結束日越晚越先收、同日則拿得越多越先收）。
+ // 其餘活動：只畫還有東西可拿的，依「下一個時間節點」排（還沒開始看開始日、進行中看結束日），越近越上面；
+ // 同日則拿得越少、存續越短的先排。短活動有空位就塞進上面的線，最多 MAXL 條，放不下的收進「＋N」，展開時接在下面不洗牌。
  // 已完成或已結束的全部疊成最底下一條細灰線；可重複領的在重新開放那天標小綠點。
  const cv=document.createElement("canvas").getContext("2d");cv.font='700 14px "Noto Sans TC",sans-serif';
  const lanes=[],folded=[],live=D.events.filter(e=>status(e)!=="gone");
- const act=live.filter(e=>!isComp(e)&&status(e)!=="ended").sort((a,b)=>EE(a)-EE(b)||prog(a)-prog(b)||(EE(a)-ES(a))-(EE(b)-ES(b)));
+ const act=live.filter(e=>!isComp(e)&&status(e)!=="ended").sort(byNext);
  const fin=live.filter(e=>!act.includes(e));
  const max=tlOpen?99:MAXL;
  const items=[];
@@ -220,9 +224,7 @@ function drawTL(){
   let L=lanes.findIndex(v=>v.every(([a,b])=>to<=a||from>=b));
   if(L<0){if(lanes.length>=max){folded.push(e);return}L=lanes.length;lanes.push([])}
   lanes[L].push([from,to]);items.push({L,l,r,lx,s,en,e,tag})});
- // 顯示時：線最長（實心橫跨畫面）的那條排最上面，短的往下
- const span=i=>Math.min(i.r,n*W)-i.l,top=lanes.map((_,k)=>Math.max(...items.filter(i=>i.L===k).map(span))),ord=top.map((v,k)=>k).sort((a,b)=>top[b]-top[a]),rk=ord.map((_,k)=>ord.indexOf(k));
- items.forEach(({L,l,r,lx,s,en,e,tag})=>{const yy=y+rk[L]*52;
+ items.forEach(({L,l,r,lx,s,en,e,tag})=>{const yy=y+L*52;
   h+=`<div class="bar" style="top:${yy}px;left:${l}px;width:${Math.max(r-l,6)}px"></div>
   <div class="lab" style="top:${yy+16}px;left:${lx}px"><span class="dt">${md(s)}–${md(en)}</span><b>${esc(e.short||e.name)}</b><span class="left">${tag}</span></div>`});
  for(let i=0;i<lanes.length;i++)h=`<div class="trk" style="top:${y+i*52}px;width:${n*W}px"></div>`+h;
@@ -265,7 +267,7 @@ function evCard(e){
  return`<details class="card isdone dc"><summary>${ic("ok")}<b>${esc(e.short||e.name)}</b>${again?`<span>${esc(again)}</span>`:""}</summary>${body}</details>`}
 function evView(){const o={on:0,soon:1,ended:2};
  const L=D.events.filter(e=>{const st=status(e);if(st==="gone")return false;if(isComp(e)&&st==="ended")return false;return true}) // 已完成的等活動結束才清除
-  .sort((a,b)=>o[status(a)]-o[status(b)]||EE(a)-EE(b));
+  .sort((a,b)=>(status(a)==="ended")-(status(b)==="ended")||byNext(a,b));
  const A=L.filter(e=>!isComp(e)),F=L.filter(isComp);
  return`<div class="sec"><h2>活動資訊</h2><span>${A.length} 個待完成${F.length?`・${F.length} 個已完成`:""}</span></div>${A.length?`<div class="grid">${A.map(evCard).join("")}</div>`:`<div class="empty">目前的活動都完成了</div>`}${F.length?`<div class="dlist">${F.map(evCard).join("")}</div>`:""}`}
 
