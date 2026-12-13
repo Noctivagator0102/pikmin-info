@@ -68,8 +68,8 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px;fill:none;stroke:curr
 .renew{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--g);border:2px solid var(--bg);z-index:3}.rlab{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--g);white-space:nowrap}
 .today{position:absolute;z-index:3;text-align:center;font:700 13px/1 "Noto Sans TC",sans-serif;color:var(--r);transform:translateX(-50%);white-space:nowrap}
 .today::after{content:"";display:block;margin:4px auto 0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--r)}
-.tlfin{display:inline-flex;align-items:center;gap:2px;height:24px;margin-left:auto;padding:0 7px;border-radius:99px;background:var(--soft);color:var(--mut);font-weight:700}.tlfin[hidden]{display:none}.tlfin svg.i{width:14px;height:14px}.tlfin+.tlfold{margin-left:0}
-.tlfold{display:inline-flex;align-items:center;gap:2px;height:24px;margin-left:auto;padding:0 7px;border:1.5px dashed var(--line);border-radius:99px;background:transparent;color:var(--g);font:700 13px/1 "Noto Sans TC",sans-serif;cursor:pointer;position:relative}.tlfold::after{content:"";position:absolute;inset:-10px -4px}.tlfold svg.i{width:15px;height:15px}.tlfold .x{transform:rotate(45deg)}.tlfold[hidden]{display:none}
+.tlctl{margin-left:auto;display:inline-flex;gap:4px}.tlfin{display:inline-flex;align-items:center;gap:1px;height:24px;padding:0 6px;border-radius:99px;background:var(--soft);color:var(--mut);font-weight:700}.tlfin[hidden]{display:none}.tlfin svg.i{width:14px;height:14px}
+.tlfold{display:inline-flex;align-items:center;gap:1px;height:24px;padding:0 6px;border:1.5px dashed var(--line);border-radius:99px;background:transparent;color:var(--g);font:700 13px/1 "Noto Sans TC",sans-serif;cursor:pointer;position:relative}.tlfold::after{content:"";position:absolute;inset:-10px -4px}.tlfold svg.i{width:15px;height:15px}.tlfold .x{transform:rotate(45deg)}.tlfold[hidden]{display:none}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--mut);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:8px;border-radius:9px;margin-right:4px;vertical-align:1px}
 </style>
@@ -79,7 +79,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px;fill:none;stroke:curr
   <button class="refresh" id="refresh"><svg class="i"><use href="#ref"/></svg>更新情報</button>
  </div>
  <div class="tlbox" id="tlbox"><div class="tl" id="tl"></div></div>
- <div class="legend"><span><i style="background:var(--y)"></i>當月主活動</span><span><i style="background:var(--v)"></i>社群日</span><span><i style="background:var(--pk)"></i>巨大蘑菇</span><span><i style="background:var(--g)"></i>地區活動</span><span class="tlfin" id="tlfin" hidden></span><button class="tlfold" id="tlfold" hidden></button></div>
+ <div class="legend"><span><i style="background:var(--y)"></i>主活動</span><span><i style="background:var(--v)"></i>社群日</span><span><i style="background:var(--pk)"></i>巨大蘑菇</span><span><i style="background:var(--g)"></i>地區活動</span><span class="tlctl"><span class="tlfin" id="tlfin" hidden></span><button class="tlfold" id="tlfold" hidden></button></span></div>
 </header>
 
 <style>
@@ -189,7 +189,7 @@ const isComp=e=>done.includes(key(e))||((e.coords||[]).length>0&&prog(e)===1);
 const chipOf=e=>{const st=status(e),en=EE(e),s=ES(e);return st==="ended"?`<span class="chip end">已結束</span>`:st==="soon"?`<span class="chip soon">${diff(T,s)} 天後開始</span>`:`<span class="chip st">進行中・還剩 ${diff(T,en)} 天</span>`};
 
 /* ---------- 時間軸（連續橫向） ---------- */
-const MAXL=6;let tlOpen=false;
+const MAXL=5;let tlOpen=false;
 function drawTL(){
  const R0=pd(D.range[0]),R1=pd(D.range[1]),n=diff(R0,R1)+1,W=Math.max(22,Math.min(30,Math.round(($("#tlbox").clientWidth||700)/32)));
  const x=d=>Math.max(0,Math.min(n,diff(R0,d)))*W;
@@ -212,14 +212,17 @@ function drawTL(){
  const act=live.filter(e=>!isComp(e)&&status(e)!=="ended").sort((a,b)=>EE(a)-EE(b)||prog(a)-prog(b)||(EE(a)-ES(a))-(EE(b)-ES(b)));
  const fin=live.filter(e=>!act.includes(e));
  const max=tlOpen?99:MAXL;
+ const items=[];
  act.forEach(e=>{const s=ES(e),en=EE(e),l=x(s),r=x(new Date(en.getTime()+DAY)),st=status(e),gn=gotOf(e).length,cn=(e.coords||[]).length;
   const tag=(st==="soon"?diff(T,s)+" 天後":"還剩 "+diff(T,en)+" 天")+(gn?`・已拿 ${gn}/${cn}`:"");
   const lw=cv.measureText(`${md(s)}–${md(en)}  ${e.short||e.name}  ${tag}`).width+24;
   const lx=Math.max(0,Math.min(l,n*W-lw)),from=Math.min(l,lx),to=Math.max(r,lx+lw)+24;
   let L=lanes.findIndex(v=>v.every(([a,b])=>to<=a||from>=b));
   if(L<0){if(lanes.length>=max){folded.push(e);return}L=lanes.length;lanes.push([])}
-  lanes[L].push([from,to]);
-  const yy=y+L*52;
+  lanes[L].push([from,to]);items.push({L,l,r,lx,s,en,e,tag})});
+ // 顯示時：線最長（實心橫跨畫面）的那條排最上面，短的往下
+ const span=i=>Math.min(i.r,n*W)-i.l,top=lanes.map((_,k)=>Math.max(...items.filter(i=>i.L===k).map(span))),ord=top.map((v,k)=>k).sort((a,b)=>top[b]-top[a]),rk=ord.map((_,k)=>ord.indexOf(k));
+ items.forEach(({L,l,r,lx,s,en,e,tag})=>{const yy=y+rk[L]*52;
   h+=`<div class="bar" style="top:${yy}px;left:${l}px;width:${Math.max(r-l,6)}px"></div>
   <div class="lab" style="top:${yy+16}px;left:${lx}px"><span class="dt">${md(s)}–${md(en)}</span><b>${esc(e.short||e.name)}</b><span class="left">${tag}</span></div>`});
  for(let i=0;i<lanes.length;i++)h=`<div class="trk" style="top:${y+i*52}px;width:${n*W}px"></div>`+h;
