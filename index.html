@@ -266,7 +266,7 @@ function evCard(e){
  const again=e.renew==="yearly"?`${YR+1}/1/1 可再領`:status(e)==="ended"?"已結束":"";
  return`<details class="card isdone dc"><summary>${ic("ok")}<b>${esc(e.short||e.name)}</b>${again?`<span>${esc(again)}</span>`:""}</summary>${body}</details>`}
 function evView(){const o={on:0,soon:1,ended:2};
- const L=D.events.filter(e=>{const st=status(e);if(st==="gone")return false;if(isComp(e)&&st==="ended")return false;return true}) // 已完成的等活動結束才清除
+ const L=D.events.filter(e=>status(e)!=="gone") // 結束超過 3 天才消失，不管有沒有勾完成
   .sort((a,b)=>(status(a)==="ended")-(status(b)==="ended")||byNext(a,b));
  const A=L.filter(e=>!isComp(e)),F=L.filter(isComp);
  return`<div class="sec"><h2>活動資訊</h2><span>${A.length} 個待完成${F.length?`・${F.length} 個已完成`:""}</span></div>${A.length?`<div class="grid">${A.map(evCard).join("")}</div>`:`<div class="empty">目前的活動都完成了</div>`}${F.length?`<div class="dlist">${F.map(evCard).join("")}</div>`:""}`}
