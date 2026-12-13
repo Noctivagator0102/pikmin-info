@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 06:22",
+  "updated": "2026-12-14 07:51",
   "range": [
     "2026-12-01",
     "2027-02-28"
@@ -1098,6 +1098,105 @@
           "d": "富士山麓的粉紅色蘑菇點。",
           "src": "珊娘子明信片圖鑑",
           "url": "https://shanpik.com/postcards/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "via": "prefill",
+      "spots": [
+        {
+          "n": "天空的迴響（鶴姫公園展望台）",
+          "c": "34.1533860, 135.6042340",
+          "t": "菇點",
+          "where": "日本・奈良 野迫川村",
+          "d": "高野山附近的展望台鐘塔，旁邊有白色風車，夜空很美。",
+          "src": "Threads @pikmin_mira",
+          "url": "https://www.threads.com/@pikmin_mira/post/DXQ1kQbApv9"
+        },
+        {
+          "n": "聖科洛曼教堂",
+          "c": "47.5787200, 10.7493900",
+          "t": "花點",
+          "where": "德國・巴伐利亞 施萬高",
+          "d": "阿爾卑斯山當背景的千年巴洛克教堂，鄰近新天鵝堡。",
+          "src": "Threads @pikmin_mira",
+          "url": "https://www.threads.com/@pikmin_mira/post/DXOxthpgRA3"
+        },
+        {
+          "n": "金藏院",
+          "c": "36.435599, 139.597105",
+          "t": "菇點",
+          "where": "日本",
+          "d": "寺院主題的菇點明信片。",
+          "src": "Threads @micoko520",
+          "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "via": "prefill",
+      "spots": [
+        {
+          "n": "極光菇點",
+          "c": "62.165995, -112.682769",
+          "t": "探測",
+          "where": "加拿大・西北地區",
+          "d": "隱藏探測點，用探測就能拿到極光明信片。",
+          "src": "Threads @sflower.l",
+          "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+        },
+        {
+          "n": "貢薩萊斯向日葵花田",
+          "c": "22.815397, -98.490167",
+          "t": "菇點",
+          "where": "墨西哥・塔毛利帕斯",
+          "d": "一望無際的向日葵花海，背景是伯納爾山。",
+          "src": "Threads @pikmin_mira",
+          "url": "https://www.threads.com/@pikmin_mira/post/DXzP4LDAQOA"
+        },
+        {
+          "n": "岩屋本堂大悲閣",
+          "c": "36.3134, 136.4204",
+          "t": "菇點",
+          "where": "日本・石川",
+          "d": "依岩壁而建的寺院本堂菇點。",
+          "src": "Threads @micoko520",
+          "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "via": "prefill",
+      "spots": [
+        {
+          "n": "極光花點",
+          "c": "45.826738, 8.381558",
+          "t": "花點",
+          "where": "義大利・皮埃蒙特",
+          "d": "和極光菇點同場加映的極光花點。",
+          "src": "Threads @sflower.l",
+          "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+        },
+        {
+          "n": "法國菇點",
+          "c": "46.1199040, 3.4260640",
+          "t": "菇點",
+          "where": "法國・奧弗涅",
+          "d": "跟著花神採果實時發現的美麗菇點。",
+          "src": "Threads @cindy_life_0622",
+          "url": "https://www.threads.com/@cindy_life_0622/post/DXdjq9rEkH4"
+        },
+        {
+          "n": "樫內八坂神社",
+          "c": "40.081067, 140.783271",
+          "t": "菇點",
+          "where": "日本・東北",
+          "d": "鄉間神社的菇點明信片。",
+          "src": "Threads @micoko520",
+          "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
         }
       ]
     }
