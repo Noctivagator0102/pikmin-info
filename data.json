@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 06:20",
+ "updated": "2026-12-17 06:35",
  "range": [
   "2026-12-01",
   "2027-02-28"
@@ -978,33 +978,34 @@
    "date": "2026-12-17",
    "spots": [
     {
-     "n": "觀覽車",
-     "c": "43.095114, 141.205725",
+     "n": "八幡坂燈海夜景",
+     "c": "41.765646, 140.713612",
      "t": "菇點",
-     "where": "日本・北海道",
-     "d": "摩天輪菇點。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "where": "日本・北海道函館",
+     "d": "冬季燈飾點亮的八幡坂夜景，玩家實測 4 星菇點，可順路搭函館元町活動。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/DgsAJAFIyXN"
     },
     {
-     "n": "舊葦見橋",
-     "c": "35.685411, 139.414071",
+     "n": "圓山飯店大紅柱",
+     "c": "25.079516, 121.527224",
      "t": "花點",
-     "where": "日本・東京立川",
-     "d": "名字是橋卻在棒球場邊的有趣花點，風景很好。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXZWgCFAZVL"
+     "where": "台灣・台北中山",
+     "d": "圓山飯店標誌性的大紅柱明信片；原文沒標類別，預設花點。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/DgiSEIlo7Jd"
     },
     {
-     "n": "基督復臨安息日會高雄教會",
-     "c": "22.630014, 120.298831",
+     "n": "本栖湖富士山（隱藏片）",
+     "c": "35.473945, 138.575709",
      "t": "探測",
-     "where": "台灣・高雄",
-     "d": "教會建築隱藏片。",
-     "src": "珊娘子明信片圖鑑",
-     "url": "https://shanpik.com/postcards/"
+     "where": "日本・山梨 本栖湖",
+     "d": "需用探測器的富士山隱藏片，有雪寶、珊瑚、花冠多種美片。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DddjivlFEqj"
     }
-   ]
+   ],
+   "via": "threads"
   },
   {
    "date": "2026-12-18",
