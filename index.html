@@ -120,6 +120,7 @@ a.lnk{color:var(--g);font-size:14px;font-weight:700;text-decoration:none;display
 .card.isdone{filter:grayscale(1);opacity:.6}
 .dlist{display:flex;flex-direction:column;gap:8px;margin-top:14px}.dc{display:block;padding:0 16px}.dc[open]{padding-bottom:16px}.dc>summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none;font-size:15px}.dc>summary::-webkit-details-marker{display:none}.dc>summary span{margin-left:auto;font-size:13px;color:var(--g);font-weight:700}.dc[open]>summary{margin-bottom:8px}
 .note{font-size:13px;line-height:1.5;color:var(--mut);margin-top:-4px;display:grid;gap:2px}
+.chip.hot{background:var(--r);color:#fff}
 .chip.pca{background:var(--v);color:light-dark(#fff,#1b1530)}
 .more summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}.more summary::-webkit-details-marker{display:none}
 .moretxt{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}.moretxt[hidden]{display:none}
@@ -279,7 +280,7 @@ function bigPick(s,i){const t=s.t||"花點";return`<article class="card pick"><d
  <div class="row"><span class="chip">${ic(TI[t]||"flower")}${esc(t)}</span></div> <h3>${esc(s.n)}</h3><div class="where">${ic("pin")}${esc(s.where)}</div><div class="txt">${esc(s.d)}</div>
  <div class="cl"><span class="mono">${esc(s.c)}</span><button class="ib" aria-label="複製座標" data-copy="${esc(s.c)}">${ic("copy")}</button></div>
  <a class="lnk" href="${esc(s.url)}" target="_blank" rel="noopener">${ic("ext")}看原串（含明信片照片）</a></div></article>`}
-function miniPick(s,del,pin){const t=s.t||"花點";return`<article class="card mini"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h3>${esc(s.n)}</h3>${del?`<button class="ib" style="color:var(--r)" aria-label="刪除" data-del="${esc(s.c)}">${ic("trash")}</button>`:`<span class="chip">${ic(TI[t]||"flower")}${esc(t)}</span>`}</div>
+function miniPick(s,del,pin){const t=s.t||"花點";return`<article class="card mini"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h3>${esc(s.n)}</h3>${del?`<button class="ib" style="color:var(--r)" aria-label="刪除" data-del="${esc(s.c)}">${ic("trash")}</button>`:(pin&&s.top?`<span class="chip hot">快下架</span>`:`<span class="chip">${ic(TI[t]||"flower")}${esc(t)}</span>`)}</div>
  ${s.where||s.d?`<div class="txt">${esc([s.where,s.d].filter(Boolean).join("・"))}</div>`:""}
  <div class="foot"><span class="mono">${esc(s.c)}</span><span class="row" style="flex-wrap:nowrap">${pin?`<button class="ib" aria-label="飛過了，從口袋名單移除" data-hidepin="${esc(s.c)}">${ic("ok")}</button>`:""}${del?"":favBtn(s)}<button class="ib" aria-label="複製座標" data-copy="${esc(s.c)}">${ic("copy")}</button><a class="ib" aria-label="在地圖開啟" href="${esc(s.url||gmap(s.c))}" target="_blank" rel="noopener">${ic("ext")}</a></span></div></article>`}
 function todayView(){const k=iso(T),e=D.daily.find(d=>d.date===k);
@@ -288,7 +289,7 @@ function weekView(){const w=[...D.weekly].filter(x=>pd(x.week)<=T).sort((a,b)=>p
  return`<div class="sec"><h2>本週推薦</h2><span>${w?`${md(pd(w.week))} 起這一週・每週五換一批`:""}</span></div>${w?`<div class="grid">${w.spots.map(s=>miniPick(s)).join("")}</div>`:`<div class="empty">本週推薦還沒排進來。</div>`}`}
 
 /* ---------- 口袋名單 ---------- */
-function pocketView(){const hp=store.get("pk_hidepin",[]),P=(D.pinned||[]).filter(p=>!hp.includes(p.c)).reverse();
+function pocketView(){const hp=store.get("pk_hidepin",[]),P=(D.pinned||[]).filter(p=>!hp.includes(p.c)).reverse().sort((a,b)=>(!!b.top)-(!!a.top));
  return`<div class="sec"><h2>口袋名單</h2><span>${P.length} 個待飛・新的在前・飛過了按 ✓</span></div>${P.length?`<div class="grid">${P.map(s=>miniPick(s,false,true)).join("")}</div>`:`<div class="empty">口袋名單是空的，丟 Threads 連結給 Claude 就會加進來。</div>`}`}
 
 /* ---------- 收藏 ---------- */
