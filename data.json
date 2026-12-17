@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 06:35",
+ "updated": "2026-12-18 06:22",
  "range": [
   "2026-12-01",
   "2027-02-28"
@@ -1011,33 +1011,34 @@
    "date": "2026-12-18",
    "spots": [
     {
-     "n": "鋼鐵人",
-     "c": "36.146587, 128.711447",
+     "n": "挪威冬日童話菇點",
+     "c": "58.454668, 6.006707",
      "t": "菇點",
-     "where": "南韓・慶尚北道",
-     "d": "鋼鐵人雕像菇點。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "where": "挪威",
+     "d": "冬日童話感的雪景美菇，額滿很快，打不到可改用探測。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DcBBJQqlFND"
     },
     {
-     "n": "蔚山夕陽花點",
-     "c": "35.356032, 129.339557",
+     "n": "聖誕老人雪上摩托車（Santa’s Snowmobiles）",
+     "c": "66.544649, 25.851135",
      "t": "花點",
-     "where": "南韓・蔚山",
-     "d": "明信片已從藍天換成夕陽版本。",
-     "src": "Threads @pikmin.vio",
-     "url": "https://www.threads.com/@pikmin.vio/post/DY54Hl1kt_T"
+     "where": "芬蘭・羅瓦涅米",
+     "d": "北極圈聖誕老人村的雪上摩托車模型花點，聖誕應景。",
+     "src": "Threads @shark_pi_tat",
+     "url": "https://www.threads.com/@shark_pi_tat/post/Dg2pM3KHS6j"
     },
     {
-     "n": "台北隱藏版美片",
-     "c": "25.0849650, 121.5542380",
+     "n": "巴黎迪士尼隱藏片",
+     "c": "48.873152, 2.776136",
      "t": "探測",
-     "where": "台灣・台北",
-     "d": "巴哈玩家分享的隱藏版美片。",
-     "src": "巴哈姆特明信片串",
-     "url": "https://forum.gamer.com.tw/C.php?bsn=72889&snA=673"
+     "where": "法國・巴黎迪士尼",
+     "d": "迪士尼城堡隱藏片，需用探測器。",
+     "src": "Threads @pikmin.bao",
+     "url": "https://www.threads.com/@pikmin.bao/post/DY9t86smDR7"
     }
-   ]
+   ],
+   "via": "threads"
   },
   {
    "date": "2026-12-19",
@@ -1543,6 +1544,33 @@
    "src": "Threads @catmoon12",
    "url": "https://www.threads.com/@catmoon12/post/Dg8-LLik6rC",
    "added": "2026-12-15"
+  },
+  {
+   "n": "台灣燈塔風情",
+   "c": "23.098695, 120.035888",
+   "where": "台灣・台南",
+   "d": "快下架，優先飛。",
+   "src": "使用者提供",
+   "added": "2026-12-17",
+   "top": true
+  },
+  {
+   "n": "好望角風車",
+   "c": "24.600206, 120.731567",
+   "where": "台灣・苗栗 後龍",
+   "d": "快下架，優先飛。",
+   "src": "使用者提供",
+   "added": "2026-12-17",
+   "top": true
+  },
+  {
+   "n": "天空之橋",
+   "c": "23.906782, 120.632369",
+   "where": "台灣・南投",
+   "d": "快下架，優先飛。",
+   "src": "使用者提供",
+   "added": "2026-12-17",
+   "top": true
   }
  ],
  "weekly": [
@@ -1620,6 +1648,75 @@
      "d": "真的是一朵蘑菇的菇點，很應景。",
      "src": "Threads @micoko520",
      "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    }
+   ]
+  },
+  {
+   "week": "2026-12-18",
+   "via": "threads",
+   "spots": [
+    {
+     "n": "艾倫戴爾城堡",
+     "c": "22.312564, 114.038748",
+     "t": "菇點",
+     "where": "香港・迪士尼",
+     "d": "冰雪奇緣城堡美菇，冬天很應景。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DehD05nEvWt"
+    },
+    {
+     "n": "日南太陽花園 摩艾石像",
+     "c": "31.662533, 131.461176",
+     "t": "菇點",
+     "where": "日本・宮崎",
+     "d": "七尊摩艾石像面向太平洋的海崖美菇。",
+     "src": "Threads @beverlyc.pikmin",
+     "url": "https://www.threads.com/@beverlyc.pikmin/post/Dg2IxjBkv8f"
+    },
+    {
+     "n": "生命之泉",
+     "c": "24.683090, 121.772357",
+     "t": "花點",
+     "where": "台灣・宜蘭羅東",
+     "d": "有玩家拿到五點洞窟地圖的花點。",
+     "src": "Threads @shark_pi_tat",
+     "url": "https://www.threads.com/@shark_pi_tat/post/Dg2pM3KHS6j"
+    },
+    {
+     "n": "地獄谷模型",
+     "c": "42.497943, 141.146766",
+     "t": "花點",
+     "where": "日本・北海道",
+     "d": "登別地獄谷模型花點，也出過五點洞窟地圖。",
+     "src": "Threads @shark_pi_tat",
+     "url": "https://www.threads.com/@shark_pi_tat/post/Dg2pM3KHS6j"
+    },
+    {
+     "n": "東京迪士尼隱藏片",
+     "c": "35.632051, 139.880794",
+     "t": "探測",
+     "where": "日本・東京迪士尼",
+     "d": "迪士尼樂園隱藏片，需用探測器。",
+     "src": "Threads @pikmin.bao",
+     "url": "https://www.threads.com/@pikmin.bao/post/DY9t86smDR7"
+    },
+    {
+     "n": "卡雷巨型彩繪鬱金香球莖",
+     "c": "52.418324, 4.620756",
+     "t": "菇點",
+     "where": "荷蘭",
+     "d": "巨型彩繪鬱金香球莖美菇。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DehD05nEvWt"
+    },
+    {
+     "n": "威尼斯學院橋",
+     "c": "45.431768, 12.328978",
+     "t": "菇點",
+     "where": "義大利・威尼斯",
+     "d": "學院橋與大運河景色美菇。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DehD05nEvWt"
     }
    ]
   }
