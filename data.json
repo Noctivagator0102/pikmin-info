@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18 06:22",
+ "updated": "2026-12-18 07:51",
  "range": [
   "2026-12-01",
-  "2027-02-28"
+  "2027-03-31"
  ],
  "main": [
   {
@@ -57,6 +57,12 @@
    "label": "2月主活動（尚未公布）",
    "start": "2027-02-01",
    "end": "2027-02-28",
+   "kind": "blank"
+  },
+  {
+   "label": "3月主活動（尚未公布）",
+   "start": "2027-03-01",
+   "end": "2027-03-31",
    "kind": "blank"
   }
  ],
@@ -746,34 +752,6 @@
     "4 處金盆：夏日貼紙、徽章、珊瑚、衝浪板・3 處明信片"
    ],
    "renew": "yearly"
-  },
-  {
-   "id": "lotte-busan-2026",
-   "name": "PIKMIN in LOTTE（釜山本店）",
-   "short": "樂天釜山本店",
-   "start": "2026-12-04",
-   "end": "2026-12-13",
-   "tz": "韓國時間・10:30–20:30",
-   "where": "韓國・釜山 樂天百貨釜山本店 B1",
-   "tags": [
-    "金盆",
-    "限定明信片"
-   ],
-   "detail": "活動期間會場出現 1 個特殊地點，滑下可得紅色照片鈕扣徽章金盆＋明信片（圖樣各場地不同），整個活動期間限領一次。",
-   "cd": null,
-   "coordTitle": "樂天釜山本店特殊地點座標",
-   "coords": [
-    {
-     "n": "樂天百貨釜山本店（徽章）",
-     "c": "35.156827, 129.056497"
-    }
-   ],
-   "src": "https://pipimushroom.com/article.aspx?id=News%2Foct26-lotte&locale=zh",
-   "note": [
-    "免費・會場 1 處 → 徽章＋明信片",
-    "1 處：徽章＋明信片"
-   ],
-   "coordSrc": "https://www.threads.com/@assnmk5513/post/DgrBru3j_ZJ"
   }
  ],
  "daily": [
@@ -1200,6 +1178,171 @@
      "d": "鄉間神社的菇點明信片。",
      "src": "Threads @micoko520",
      "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "白川鄉展望台（隱藏片）",
+     "c": "36.263100, 136.907789",
+     "t": "探測",
+     "where": "日本・岐阜",
+     "d": "合掌村全景的隱藏明信片，冬天配雪景最對味。",
+     "src": "Threads @pikmin.vio",
+     "url": "https://www.threads.com/@pikmin.vio/post/DgCJYG9Egul"
+    },
+    {
+     "n": "施萬高雪地美景花點",
+     "c": "47.579949, 10.744620",
+     "t": "花點",
+     "where": "德國・施萬高",
+     "d": "雪地美景系列花點，花瓣滿了就能取片。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DY1kh8ClPbd"
+    },
+    {
+     "n": "阿爾卑斯少女草原",
+     "c": "46.392678, 11.827572",
+     "t": "花點",
+     "where": "義大利・多洛米蒂",
+     "d": "讓人想起《阿爾卑斯山的少女》的山景明信片。",
+     "src": "Threads @cindy_life_0622",
+     "url": "https://www.threads.com/@cindy_life_0622/post/DYwJ6XwEnuU"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "觀纜車",
+     "c": "43.095114, 141.205725",
+     "t": "菇點",
+     "where": "日本・北海道",
+     "d": "北海道纜車主題的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "摩天輪櫻花",
+     "c": "34.7104470, 135.2158000",
+     "t": "花點",
+     "where": "日本・兵庫",
+     "d": "摩天輪與櫻花同框的花點明信片。",
+     "src": "Threads @lueur._v",
+     "url": "https://www.threads.com/@lueur._v/post/DW1dgPfCUM9"
+    },
+    {
+     "n": "吉薩金字塔",
+     "c": "29.9725480, 31.1283660",
+     "t": "花點",
+     "where": "埃及・吉薩",
+     "d": "金字塔前的明信片，飛人玩家熱門收藏。",
+     "src": "Threads @yuscqq",
+     "url": "https://www.threads.com/@yuscqq/post/DWaQzkuk6eI"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "永源寺 山門（三門）",
+     "c": "35.080195, 136.319288",
+     "t": "菇點",
+     "where": "日本・滋賀",
+     "d": "古剎山門的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "櫻井二見ヶ浦 夫婦岩鳥居",
+     "c": "33.63925, 130.19706",
+     "t": "菇點",
+     "where": "日本・福岡",
+     "d": "海上夫婦岩與白色鳥居的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "名偵探柯南",
+     "c": "35.492830, 133.759080",
+     "t": "花點",
+     "where": "日本・鳥取",
+     "d": "柯南主題的明信片點。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/DYY7v0HgJ0m"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "舊葦見橋",
+     "c": "35.685411, 139.414071",
+     "t": "花點",
+     "where": "日本・東京（立川）",
+     "d": "位在立川公園棒球場旁、風景優美的花點。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DXZWgCFAZVL"
+    },
+    {
+     "n": "天主教橫手教會",
+     "c": "39.3118650, 140.5640610",
+     "t": "花點",
+     "where": "日本・秋田",
+     "d": "近百年歷史的教堂，尖頂十字架很上相。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DYM9TLAk-up"
+    },
+    {
+     "n": "故事橋（隱藏片）",
+     "c": "-27.465556, 153.035794",
+     "t": "探測",
+     "where": "澳洲・布里斯本",
+     "d": "難度極低的隱藏明信片。",
+     "src": "Threads @pike_4032914",
+     "url": "https://www.threads.com/@pike_4032914/post/Den4u7dFVmj"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "鋼鐵人",
+     "c": "36.146587, 128.711447",
+     "t": "菇點",
+     "where": "韓國・慶尚北道",
+     "d": "鋼鐵人造型的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "蔚山夕陽花點",
+     "c": "35.3560320, 129.3395570",
+     "t": "花點",
+     "where": "韓國・蔚山",
+     "d": "明信片從藍天更新成夕陽版本的花點。",
+     "src": "Threads @pikmin.vio",
+     "url": "https://www.threads.com/@pikmin.vio/post/DY54Hl1kt_T"
+    },
+    {
+     "n": "秋日橘黃隱藏片",
+     "c": "36.126390, -79.836093",
+     "t": "探測",
+     "where": "美國・北卡羅來納",
+     "d": "秋色橘黃的隱藏明信片，換附近三個花點就出。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/Ddd9sDrmBty"
     }
    ]
   }
