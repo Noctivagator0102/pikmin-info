@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 06:22",
+ "updated": "2026-12-21 07:51",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1345,6 +1345,72 @@
      "d": "秋色橘黃的隱藏明信片，換附近三個花點就出。",
      "src": "Threads @pikmin_pufferfish",
      "url": "https://www.threads.com/@pikmin_pufferfish/post/Ddd9sDrmBty"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "南極企鵝菇點",
+     "c": "-64.8708790, -62.3781470",
+     "t": "菇點",
+     "where": "南極・南極半島",
+     "d": "少見的企鵝主題明信片，收集企鵝系列的首選。",
+     "src": "Threads @cindy_life_0622",
+     "url": "https://www.threads.com/@cindy_life_0622/post/DYjoiuMkuI3"
+    },
+    {
+     "n": "白鹿菇點",
+     "c": "38.3752730, 141.4398010",
+     "t": "菇點",
+     "where": "日本・宮城石卷 牡鹿半島",
+     "d": "海岸邊高 6 公尺的純白雄鹿雕塑，氛圍神聖又超現實。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DaFsUJRgWgV"
+    },
+    {
+     "n": "水產公園（수산공원）",
+     "c": "37.642826, 126.546455",
+     "t": "菇點",
+     "where": "韓國・京畿道金浦",
+     "d": "鯨魚意象的韓國水產公園菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "天空的迴響菇點",
+     "c": "34.1533860, 135.6042340",
+     "t": "菇點",
+     "where": "日本・奈良 野迫川村",
+     "d": "鶴姬公園展望台的鐘塔與白色風車，夜裡能看到完整星空。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DXQ1kQbApv9"
+    },
+    {
+     "n": "聖科洛曼教堂花點",
+     "c": "47.5787200, 10.7493900",
+     "t": "花點",
+     "where": "德國・施萬高",
+     "d": "以阿爾卑斯山為背景的千年巴洛克小教堂。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DXOxthpgRA3"
+    },
+    {
+     "n": "海金剛菇點",
+     "c": "33.4618880, 135.8537690",
+     "t": "菇點",
+     "where": "日本・和歌山串本 大島",
+     "d": "太平洋浪花拍打尖塔般黑色岩壁的斷崖奇景。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DaYDVxcAXAJ"
     }
    ]
   }
