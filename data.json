@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 11:08",
+ "updated": "2026-12-21 06:22",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1086,34 +1086,34 @@
   },
   {
    "date": "2026-12-21",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "天空的迴響（鶴姫公園展望台）",
-     "c": "34.1533860, 135.6042340",
+     "n": "加拿大雪地纜車",
+     "c": "51.084154, -115.776880",
      "t": "菇點",
-     "where": "日本・奈良 野迫川村",
-     "d": "高野山附近的展望台鐘塔，旁邊有白色風車，夜空很美。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXQ1kQbApv9"
+     "where": "加拿大・亞伯達（班夫一帶）",
+     "d": "雪山纜車的冬日菇點明信片，12 月特殊框很應景。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhK5fwPkvt5"
     },
     {
-     "n": "聖科洛曼教堂",
-     "c": "47.5787200, 10.7493900",
+     "n": "阿爾卑斯雪景花點",
+     "c": "45.975754, 6.462714",
      "t": "花點",
-     "where": "德國・巴伐利亞 施萬高",
-     "d": "阿爾卑斯山當背景的千年巴洛克教堂，鄰近新天鵝堡。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXOxthpgRA3"
+     "where": "法國・上薩瓦",
+     "d": "整片雪白山景的花點明信片，冬天配皮皮剛好。",
+     "src": "Threads @hahahaadamiao",
+     "url": "https://www.threads.com/@hahahaadamiao/post/Df3bhKQlG2C"
     },
     {
-     "n": "金藏院",
-     "c": "36.435599, 139.597105",
-     "t": "菇點",
-     "where": "日本",
-     "d": "寺院主題的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "n": "米蘭聖誕樹（隱藏片）",
+     "c": "45.465681, 9.189288",
+     "t": "探測",
+     "where": "義大利・米蘭",
+     "d": "很適合聖誕紫框的聖誕樹隱藏明信片。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/DhIU08RmHBH"
     }
    ]
   },
@@ -1860,6 +1860,22 @@
    "d": "菇點（小黃色蘑菇），德州羽扇豆花海與老石屋。",
    "src": "Threads @zc.kyra",
    "added": "2026-12-19"
+  },
+  {
+   "n": "Cave Šupljara",
+   "c": "44.900000, 15.611943",
+   "where": "克羅埃西亞・十六湖國家公園",
+   "d": "花點，冬季十六湖雪中湖景（地名 Rastovača）。",
+   "src": "Threads @_freesia.030",
+   "added": "2026-12-21"
+  },
+  {
+   "n": "Jezero Gavanovac",
+   "c": "44.899755, 15.611501",
+   "where": "克羅埃西亞・十六湖國家公園",
+   "d": "花點，雪覆山谷中的碧綠湖泊與瀑布；和 Cave Šupljara 只差約 50 公尺。",
+   "src": "Threads @_freesia.030",
+   "added": "2026-12-21"
   }
  ],
  "weekly": [
