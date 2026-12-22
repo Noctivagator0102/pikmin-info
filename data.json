@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 06:40",
+ "updated": "2026-12-23 06:25",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1152,34 +1152,34 @@
   },
   {
    "date": "2026-12-23",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "極光花點",
-     "c": "45.826738, 8.381558",
+     "n": "星空圖書館（별마당 도서관）",
+     "c": "37.510083, 127.060194",
      "t": "花點",
-     "where": "義大利・皮埃蒙特",
-     "d": "和極光菇點同場加映的極光花點。",
-     "src": "Threads @sflower.l",
-     "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+     "where": "韓國・首爾江南",
+     "d": "巨型書牆配金光聖誕樹的聖誕限定美片。",
+     "src": "Threads @useful69000",
+     "url": "https://www.threads.com/@useful69000/post/DhKUR7JASpY"
     },
     {
-     "n": "法國菇點",
-     "c": "46.1199040, 3.4260640",
+     "n": "Seventh Day Adventist Church（雪中教堂）",
+     "c": "35.772265, -83.912506",
      "t": "菇點",
-     "where": "法國・奧弗涅",
-     "d": "跟著花神採果實時發現的美麗菇點。",
-     "src": "Threads @cindy_life_0622",
-     "url": "https://www.threads.com/@cindy_life_0622/post/DXdjq9rEkH4"
+     "where": "美國・田納西",
+     "d": "雪地裡的黑色小教堂，冬日小菇美片。",
+     "src": "Threads @zc.kyra",
+     "url": "https://www.threads.com/@zc.kyra/post/Dguehi5mG8t"
     },
     {
-     "n": "樫內八坂神社",
-     "c": "40.081067, 140.783271",
-     "t": "菇點",
-     "where": "日本・東北",
-     "d": "鄉間神社的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "n": "HKL kesämaja-alueen uimalaituri（夕陽棧橋）",
+     "c": "60.155550, 24.852779",
+     "t": "探測",
+     "where": "芬蘭・赫爾辛基",
+     "d": "夕陽染紅的海邊棧橋，一個探測器就有機會；同點還能撿到森林海岸片。",
+     "src": "Threads @zc.kyra",
+     "url": "https://www.threads.com/@zc.kyra/post/Df1Vs73GDOC"
     }
    ]
   },
@@ -2050,6 +2050,46 @@
    "d": "菇點（小紫色蘑菇），夕陽下的雪地與白色小橋，配雪皮很可愛。",
    "src": "Threads @aprilartflower",
    "added": "2026-12-21"
+  },
+  {
+   "n": "Plitvicka Jezera, Croatia-027（十六湖秋景）",
+   "c": "44.902846, 15.610137",
+   "t": "花點",
+   "where": "克羅埃西亞・十六湖國家公園",
+   "d": "花點，秋葉、岩壁與碧綠湖水，湖邊有木棧道。",
+   "src": "Threads @pikmin.vio",
+   "url": "https://www.threads.com/@pikmin.vio/post/DhNvqOBkrDB",
+   "added": "2026-12-22"
+  },
+  {
+   "n": "Тыквенная карета（南瓜馬車）",
+   "c": "51.196485, 71.431338",
+   "t": "花點",
+   "where": "哈薩克・阿斯塔納",
+   "d": "花點，雪地裡的南瓜馬車與馬匹雕像。",
+   "src": "Threads @peri.20262026",
+   "url": "https://www.threads.com/@peri.20262026/post/DhO8q__k8Dn",
+   "added": "2026-12-22"
+  },
+  {
+   "n": "御手洗池（平泉）",
+   "c": "36.044104, 136.539990",
+   "t": "花點",
+   "where": "日本・福井 勝山",
+   "d": "花點，古杉與青苔環繞的水池，鳥居和森林倒映在水面上。",
+   "src": "Threads @an.ch29",
+   "url": "https://www.threads.com/@an.ch29/post/DhPeWfFIMG3",
+   "added": "2026-12-22"
+  },
+  {
+   "n": "白色鋼琴",
+   "c": "24.5993375, 121.0121338",
+   "t": "花點",
+   "where": "台灣・苗栗 南庄 南江村",
+   "d": "花點，湖畔綠樹與白色鋼琴倒影；原作者在這裡拿到洞窟地圖（建議 110 隻）。",
+   "src": "Threads @edou1015",
+   "url": "https://www.threads.com/@edou1015/post/DhPMNUGmboZ",
+   "added": "2026-12-22"
   }
  ],
  "weekly": [
