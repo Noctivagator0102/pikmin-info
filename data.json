@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 06:25",
+ "updated": "2026-12-24 06:45",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1185,34 +1185,34 @@
   },
   {
    "date": "2026-12-24",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "白川鄉展望台（隱藏片）",
-     "c": "36.263100, 136.907789",
-     "t": "探測",
-     "where": "日本・岐阜",
-     "d": "合掌村全景的隱藏明信片，冬天配雪景最對味。",
-     "src": "Threads @pikmin.vio",
-     "url": "https://www.threads.com/@pikmin.vio/post/DgCJYG9Egul"
+     "n": "聖薩瓦教堂",
+     "c": "44.79767, 20.46900",
+     "t": "菇點",
+     "where": "塞爾維亞・貝爾格勒",
+     "d": "巨大圓頂的東正教教堂，平安夜配特殊框剛好。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhIEsaykj5p"
     },
     {
-     "n": "施萬高雪地美景花點",
-     "c": "47.579949, 10.744620",
+     "n": "平泉寺白山神社",
+     "c": "36.044104, 136.539990",
      "t": "花點",
-     "where": "德國・施萬高",
-     "d": "雪地美景系列花點，花瓣滿了就能取片。",
+     "where": "日本・福井",
+     "d": "苔庭與林池環繞的靜謐神社，花瓣滿了就能取片。",
      "src": "Threads @wow0_5o",
-     "url": "https://www.threads.com/@wow0_5o/post/DY1kh8ClPbd"
+     "url": "https://www.threads.com/@wow0_5o/post/DhPg9tAmNrY"
     },
     {
-     "n": "阿爾卑斯少女草原",
-     "c": "46.392678, 11.827572",
-     "t": "花點",
-     "where": "義大利・多洛米蒂",
-     "d": "讓人想起《阿爾卑斯山的少女》的山景明信片。",
-     "src": "Threads @cindy_life_0622",
-     "url": "https://www.threads.com/@cindy_life_0622/post/DYwJ6XwEnuU"
+     "n": "山中湖富士山（隱藏片）",
+     "c": "35.424501, 138.901511",
+     "t": "探測",
+     "where": "日本・山梨",
+     "d": "湖畔遠眺富士山的隱藏明信片，要用探測器掃盆。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DhN5Tixm2da"
     }
    ]
   },
@@ -2090,6 +2090,46 @@
    "src": "Threads @edou1015",
    "url": "https://www.threads.com/@edou1015/post/DhPMNUGmboZ",
    "added": "2026-12-22"
+  },
+  {
+   "n": "小岩井農場と一本桜",
+   "c": "39.754992, 141.004800",
+   "t": "菇點",
+   "where": "日本・岩手 雫石町",
+   "d": "菇點（一般奇異蘑菇），藍天、雪山與草原上盛開的一本櫻。",
+   "src": "Threads @wow0_5o",
+   "url": "https://www.threads.com/@wow0_5o/post/DhSHAsOm2jV",
+   "added": "2026-12-23"
+  },
+  {
+   "n": "Christmas Tree Park（聖誕樹公園）",
+   "c": "40.753741, -75.262288",
+   "t": "花點",
+   "where": "美國・賓州 斯托克敦",
+   "d": "花點，點燈大聖誕樹、禮物堆與營火的夜景；原作者用搖鈴飾品的皮克敏拿到大頭。",
+   "src": "Threads @888fu.77",
+   "url": "https://www.threads.com/@888fu.77/post/DhSQrSNkwko",
+   "added": "2026-12-23"
+  },
+  {
+   "n": "Praia De Itapororoca（伊塔波羅羅卡海灘）",
+   "c": "-16.609594, -39.095175",
+   "t": "探測",
+   "where": "巴西・巴伊亞 特蘭科索",
+   "d": "明信片框是探測片，但原貼文座標標 🍄，附近可能也有菇點；樹蔭下的翡翠色海灘。",
+   "src": "Threads @pikwhimsy",
+   "url": "https://www.threads.com/@pikwhimsy/post/DhSW3vqESA7",
+   "added": "2026-12-23"
+  },
+  {
+   "n": "益昌大廈（怪獸大廈）",
+   "c": "22.2842010, 114.2122520",
+   "t": "探測",
+   "where": "香港・鰂魚涌",
+   "d": "探測片，從天井往上仰拍的密集住宅大樓；原作者用冰皮和戴橡實帽的紅、黃、藍皮。",
+   "src": "Threads @mizu0602",
+   "url": "https://www.threads.com/@mizu0602/post/DhQnO_vmC_T",
+   "added": "2026-12-23"
   }
  ],
  "weekly": [
