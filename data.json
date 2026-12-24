@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 06:45",
+ "updated": "2026-12-25 06:21",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1218,34 +1218,34 @@
   },
   {
    "date": "2026-12-25",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "觀纜車",
-     "c": "43.095114, 141.205725",
+     "n": "ニングルテラス",
+     "c": "43.323298, 142.355965",
      "t": "菇點",
-     "where": "日本・北海道",
-     "d": "北海道纜車主題的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "where": "日本・北海道富良野",
+     "d": "森林裡木屋小店林立，冬季雪景很有聖誕氣氛的菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhK5fwPkvt5"
     },
     {
-     "n": "摩天輪櫻花",
-     "c": "34.7104470, 135.2158000",
+     "n": "本栖湖 中ノ倉峠",
+     "c": "35.476017, 138.572968",
      "t": "花點",
-     "where": "日本・兵庫",
-     "d": "摩天輪與櫻花同框的花點明信片。",
-     "src": "Threads @lueur._v",
-     "url": "https://www.threads.com/@lueur._v/post/DW1dgPfCUM9"
+     "where": "日本・山梨 本栖湖",
+     "d": "湖面清澈、從另一個角度眺望富士山的花點。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/Dg2p8smlC8t"
     },
     {
-     "n": "吉薩金字塔",
-     "c": "29.9725480, 31.1283660",
-     "t": "花點",
-     "where": "埃及・吉薩",
-     "d": "金字塔前的明信片，飛人玩家熱門收藏。",
-     "src": "Threads @yuscqq",
-     "url": "https://www.threads.com/@yuscqq/post/DWaQzkuk6eI"
+     "n": "極光隱藏片",
+     "c": "62.502347, -114.237229",
+     "t": "探測",
+     "where": "加拿大・西北地區",
+     "d": "整面極光的隱藏明信片，無雜片很友善，需開探測器。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DgA0oaGEzPj"
     }
    ]
   },
@@ -2130,6 +2130,76 @@
    "src": "Threads @mizu0602",
    "url": "https://www.threads.com/@mizu0602/post/DhQnO_vmC_T",
    "added": "2026-12-23"
+  },
+  {
+   "n": "민들레（發光的蒲公英）",
+   "c": "37.560173, 126.829689",
+   "t": "花點",
+   "where": "韓國・首爾",
+   "d": "花點，紫色發光的蒲公英造型燈飾夜景；原作者用紫皮。",
+   "src": "Threads @toby.strawberry1112",
+   "url": "https://www.threads.com/@toby.strawberry1112/post/DhTS_K8GJ5D",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "うとうと（美術館的大蘑菇）",
+   "c": "35.047642, 135.763900",
+   "t": "花點",
+   "where": "日本・京都？富山？（待確認）",
+   "d": "花點，紅底白點的大蘑菇雕像。⚠️ 明信片地名寫富山市木場町，但貼文座標在京都市，飛之前先確認。",
+   "src": "Threads @toby.strawberry1112",
+   "url": "https://www.threads.com/@toby.strawberry1112/post/DhTS_K8GJ5D",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "Flying UFOs",
+   "c": "25.1987940, 55.2747330",
+   "t": "菇點",
+   "where": "阿聯・杜拜",
+   "d": "菇點（一般奇異蘑菇），藍色燈光下的飛碟造型吊飾；原作者用五隻藍皮。",
+   "src": "Threads @jayee._.e",
+   "url": "https://www.threads.com/@jayee._.e/post/DhT3a_WE78X",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "Pacific Northwest Mural（西北森林壁畫）",
+   "c": "45.4877620, -122.5919170",
+   "t": "菇點",
+   "where": "美國・奧勒岡 波特蘭一帶",
+   "d": "菇點，貼文當時是一般電蘑菇；藍綠色針葉林剪影壁畫。",
+   "src": "Threads @zhongyu_41",
+   "url": "https://www.threads.com/@zhongyu_41/post/DhTlGJkk6kX",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "Aussichtsplatz Rheinfall（萊茵瀑布觀景台）",
+   "c": "47.680406, 8.615141",
+   "t": "花點",
+   "where": "瑞士・沙夫豪森州 萊茵瀑布",
+   "d": "花點，秋葉與萊茵瀑布，對岸是勞芬城堡（Schloss Laufen）；原作者用白皮。",
+   "src": "Threads @peri.20262026",
+   "url": "https://www.threads.com/@peri.20262026/post/DhUuWock3xp",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "Lago Blu（藍湖）",
+   "c": "45.922725, 7.617638",
+   "t": "探測",
+   "where": "義大利・瓦萊達奧斯塔 Valtournenche",
+   "d": "探測點（框右側空白，但作者座標標 🍄，附近可能有菇），松林環繞的碧湖與雲間的馬特洪峰；原作者用黃皮、冰皮。",
+   "src": "Threads @pikwhimsy",
+   "url": "https://www.threads.com/@pikwhimsy/post/DhUppBDD7eG",
+   "added": "2026-12-24"
+  },
+  {
+   "n": "Castle of Avantas River（阿凡塔斯城堡）",
+   "c": "40.9061, 25.9010",
+   "t": "菇點",
+   "where": "希臘・亞歷山德魯波利 Avantas",
+   "d": "菇點，滿月與城堡廢墟，貼文當時是小藍菇；座標取自 Pickmin Postcards 圖鑑。",
+   "src": "Threads @rosita._.330",
+   "url": "https://www.threads.com/@rosita._.330/post/DhVSA7wE5S-",
+   "added": "2026-12-24"
   }
  ],
  "weekly": [
@@ -2276,6 +2346,84 @@
      "d": "學院橋與大運河景色美菇。",
      "src": "Threads @hollypikmin",
      "url": "https://www.threads.com/@hollypikmin/post/DehD05nEvWt"
+    }
+   ]
+  },
+  {
+   "week": "2026-12-25",
+   "via": "threads",
+   "spots": [
+    {
+     "n": "鳥瞰高雄",
+     "c": "22.6572660, 120.2634750",
+     "t": "菇點",
+     "where": "台灣・高雄",
+     "d": "從高處俯瞰高雄市景的菇點，配 12 月特殊框很好看。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhIEsaykj5p"
+    },
+    {
+     "n": "文學院的中庭樓梯",
+     "c": "25.017915, 121.536779",
+     "t": "菇點",
+     "where": "台灣・台北（臺大）",
+     "d": "文學院中庭樓梯的菇點明信片。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhIEsaykj5p"
+    },
+    {
+     "n": "特普利采博物館",
+     "c": "50.63744, 13.82591",
+     "t": "菇點",
+     "where": "捷克・特普利采",
+     "d": "城堡式博物館建築的菇點明信片。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhIEsaykj5p"
+    },
+    {
+     "n": "水原星空圖書館",
+     "c": "37.2873360, 126.9916560",
+     "t": "菇點",
+     "where": "韓國・京畿道水原",
+     "d": "巨型書牆的星空圖書館菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhIEsaykj5p"
+    },
+    {
+     "n": "3003 Lok",
+     "c": "45.983782, 7.781780",
+     "t": "菇點",
+     "where": "瑞士・采爾馬特一帶",
+     "d": "阿爾卑斯山區火車頭的菇點明信片。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhK5fwPkvt5"
+    },
+    {
+     "n": "哈夫斯峽灣船屋",
+     "c": "58.931197, 5.684932",
+     "t": "菇點",
+     "where": "挪威・斯塔萬格一帶",
+     "d": "峽灣邊的傳統船屋菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhK5fwPkvt5"
+    },
+    {
+     "n": "JR新得駅",
+     "c": "43.082477, 142.832709",
+     "t": "菇點",
+     "where": "日本・北海道新得",
+     "d": "北海道車站的菇點明信片，冬季氛圍滿分。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhK5fwPkvt5"
+    },
+    {
+     "n": "櫻花×寺廟",
+     "c": "35.721081, 139.756085",
+     "t": "花點",
+     "where": "日本・東京文京區",
+     "d": "櫻花與寺廟同框的花點，配什麼框都好搭。",
+     "src": "Threads @pikmin_bighead",
+     "url": "https://www.threads.com/@pikmin_bighead/post/DhDnbBukmjv"
     }
    ]
   }
