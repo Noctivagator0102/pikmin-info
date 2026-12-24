@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 06:21",
+ "updated": "2026-12-25 07:57",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -54,6 +54,12 @@
    "kind": "blank"
   },
   {
+   "label": "社群日・番紅花",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "kind": "cd"
+  },
+  {
    "label": "2月主活動（尚未公布）",
    "start": "2027-02-01",
    "end": "2027-02-28",
@@ -67,55 +73,6 @@
   }
  ],
  "events": [
-  {
-   "id": "hk-miniwalk-2026",
-   "name": "Hong Kong Winter Holiday 2026 MINI WALK",
-   "short": "香港 MINI WALK",
-   "start": "2026-12-11",
-   "end": "2026-12-21",
-   "tz": "香港時間・11:00–21:00",
-   "where": "香港・尖沙咀",
-   "tags": [
-    "金盆",
-    "限定明信片",
-    "特殊任務"
-   ],
-   "detail": "尖沙咀一帶 6 個特殊地點，每點可拿地點限定金盆＋明信片；第一個特殊地點觸發 2,000 步挑戰（紅色照片鈕扣徽章）。每個特殊地點整個活動期間金盆只能領一次。需 v159 以上。",
-   "cd": null,
-   "coordTitle": "香港 MINI WALK 6 處座標串",
-   "coords": [
-    {
-     "n": "海港城（化妝品）",
-     "c": "22.295412, 114.168848"
-    },
-    {
-     "n": "英皇戲院 iSQUARE（電影院）",
-     "c": "22.297114, 114.171890"
-    },
-    {
-     "n": "尖沙咀碼頭巴士總站（公車站）",
-     "c": "22.294140, 114.168972"
-    },
-    {
-     "n": "星光大道／梳士巴利花園（下雪）",
-     "c": "22.294167, 114.172968"
-    },
-    {
-     "n": "K11 ART MALL 露天廣場（博物館）",
-     "c": "22.297403, 114.173298"
-    },
-    {
-     "n": "K11 MUSEA 6F（服飾店）",
-     "c": "22.294405, 114.174629"
-    }
-   ],
-   "src": "https://pikminbloom.com/en/news/dec26-hk-winterminiwalk",
-   "note": [
-    "免費・2,000 步 → 徽章",
-    "6 處：化妝品、電影院、公車站、雪、博物館、服飾店＋明信片"
-   ],
-   "coordSrc": "https://www.threads.com/@e20780113"
-  },
   {
    "id": "vivocity-sg-2026",
    "name": "VivoCity 新加坡：超級瑪利歐假期",
@@ -1411,6 +1368,171 @@
      "d": "太平洋浪花拍打尖塔般黑色岩壁的斷崖奇景。",
      "src": "Threads @pikmin_mira",
      "url": "https://www.threads.com/@pikmin_mira/post/DaYDVxcAXAJ"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "極光花點",
+     "c": "45.826738, 8.381558",
+     "t": "花點",
+     "where": "義大利・皮埃蒙特",
+     "d": "畫面是極光的花點明信片。",
+     "src": "Threads @sflower.l",
+     "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+    },
+    {
+     "n": "東山觀音堂",
+     "c": "35.295830, 138.959259",
+     "t": "菇點",
+     "where": "日本・靜岡御殿場",
+     "d": "日本和風系明信片，觀音堂主題。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
+    },
+    {
+     "n": "雪梨歌劇院（隱藏片）",
+     "c": "-33.856784, 151.215297",
+     "t": "探測",
+     "where": "澳洲・新南威爾斯 雪梨",
+     "d": "雪梨歌劇院的隱藏片，玩家實測要多掃幾次探測器。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/DeS3IIqAe86"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "富士見台",
+     "c": "35.239804, 138.799995",
+     "t": "菇點",
+     "where": "日本・靜岡 富士山南麓",
+     "d": "日本和風系明信片，富士見台菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
+    },
+    {
+     "n": "樫內八坂神社",
+     "c": "40.081067, 140.783271",
+     "t": "菇點",
+     "where": "日本・秋田",
+     "d": "日本神社主題的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "河口湖町富士山（隱藏片）",
+     "c": "35.44414, 138.60025",
+     "t": "探測",
+     "where": "日本・山梨 河口湖町附近",
+     "d": "富士山隱藏美片，玩家在這個座標拿水果取得。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/DXHeHj0GDXD"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "坎莫爾退伍軍人公園",
+     "c": "51.0894920, -115.3653430",
+     "t": "花點",
+     "where": "加拿大・亞伯達 坎莫爾",
+     "d": "可遠眺洛磯山脈三姐妹山，畫面裡還有麋鹿入鏡。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DZFJCyQgZUO"
+    },
+    {
+     "n": "岩屋本堂大悲閣",
+     "c": "36.3134, 136.4204",
+     "t": "菇點",
+     "where": "日本・石川小松",
+     "d": "岩屋本堂大悲閣的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "澎湖八色海（隱藏片）",
+     "c": "23.3545410, 119.4897056",
+     "t": "探測",
+     "where": "台灣・澎湖",
+     "d": "澎湖八色海的海景隱藏片，玩家掃一次就拿到。",
+     "src": "Threads @cassie.sinyi",
+     "url": "https://www.threads.com/@cassie.sinyi/post/DYdgfJGgbHS"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "Trämannen（木人）",
+     "c": "67.679021, 21.634686",
+     "t": "花點",
+     "where": "瑞典・Ollasbyvägen",
+     "d": "深藍夜空配上整片銀河的明信片。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/DeI7K3JgUxG"
+    },
+    {
+     "n": "奧之院菇點",
+     "c": "34.2739150, 132.3144490",
+     "t": "菇點",
+     "where": "日本・廣島 宮島彌山",
+     "d": "弘法大師修行過的彌山古剎，步道兩側是楓紅。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DYHy_a_gbJ4"
+    },
+    {
+     "n": "觀纜車",
+     "c": "43.095114, 141.205725",
+     "t": "菇點",
+     "where": "日本・北海道",
+     "d": "摩天輪主題的菇點明信片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "天狗岩（Tengu-Iwa）",
+     "c": "35.390355, 138.703652",
+     "t": "花點",
+     "where": "日本・山梨 鳴澤村",
+     "d": "金黃秋色與紅色鳥居，富士山入鏡。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/Dca93C9D9zA"
+    },
+    {
+     "n": "貢薩萊斯向日葵花田",
+     "c": "22.815397, -98.490167",
+     "t": "菇點",
+     "where": "墨西哥・塔毛利帕斯",
+     "d": "一望無際的向日葵花海，背景是伯納爾山。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DXzP4LDAQOA"
+    },
+    {
+     "n": "勢子辻分岐（隱藏片）",
+     "c": "35.238418, 138.791900",
+     "t": "探測",
+     "where": "日本・靜岡 富士山南麓",
+     "d": "日本和風系的隱藏片。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
     }
    ]
   }
