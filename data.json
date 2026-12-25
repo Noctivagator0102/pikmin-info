@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 07:57",
+ "updated": "2026-12-26 06:22",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1208,34 +1208,34 @@
   },
   {
    "date": "2026-12-26",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "永源寺 山門（三門）",
-     "c": "35.080195, 136.319288",
+     "n": "小熊燈飾",
+     "c": "37.324114, 126.676441",
      "t": "菇點",
-     "where": "日本・滋賀",
-     "d": "古剎山門的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "where": "韓國・京畿道",
+     "d": "一排小熊造型燈飾點亮夜晚，年末氣氛滿滿的菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhXVSZMEoa7"
     },
     {
-     "n": "櫻井二見ヶ浦 夫婦岩鳥居",
-     "c": "33.63925, 130.19706",
-     "t": "菇點",
-     "where": "日本・福岡",
-     "d": "海上夫婦岩與白色鳥居的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
-    },
-    {
-     "n": "名偵探柯南",
-     "c": "35.492830, 133.759080",
+     "n": "好牧羊人教堂",
+     "c": "-44.003393, 170.482453",
      "t": "花點",
-     "where": "日本・鳥取",
-     "d": "柯南主題的明信片點。",
-     "src": "Threads @pikmin_pufferfish",
-     "url": "https://www.threads.com/@pikmin_pufferfish/post/DYY7v0HgJ0m"
+     "where": "紐西蘭・特卡波湖",
+     "d": "湖畔石砌小教堂配上南半球星軌銀河。",
+     "src": "Threads @shuan0912",
+     "url": "https://www.threads.com/@shuan0912/post/DhX2-O_mNxq"
+    },
+    {
+     "n": "忠靈塔（隱藏片）",
+     "c": "35.501250, 138.801337",
+     "t": "探測",
+     "where": "日本・山梨 富士吉田",
+     "d": "五重塔與富士山同框的隱藏片，玩家實測非常好拿。",
+     "src": "Threads @pike_4032914",
+     "url": "https://www.threads.com/@pike_4032914/post/DbNUKYkEsqs"
     }
    ]
   },
@@ -2322,6 +2322,66 @@
    "src": "Threads @rosita._.330",
    "url": "https://www.threads.com/@rosita._.330/post/DhVSA7wE5S-",
    "added": "2026-12-24"
+  },
+  {
+   "n": "Fountain Christmas Tree（噴泉聖誕樹）",
+   "c": "51.3064810, 17.0658960",
+   "t": "花點",
+   "where": "波蘭・切布尼察 Trzebnica",
+   "d": "花點，白色燈飾繞成的噴泉聖誕樹夜景；原作者用白皮。",
+   "src": "Threads @mary29tw",
+   "url": "https://www.threads.com/@mary29tw/post/DhWULVaGFGW",
+   "added": "2026-12-25"
+  },
+  {
+   "n": "별마당 도서관（首爾星空圖書館）",
+   "c": "37.5100606830, 127.0601620898",
+   "t": "花點",
+   "where": "韓國・首爾江南",
+   "d": "花點，巨型書牆配金色聖誕樹；原作者用三隻搖鈴飾品的皮克敏。",
+   "src": "Threads @mary29tw",
+   "url": "https://www.threads.com/@mary29tw/post/DhWULVaGFGW",
+   "added": "2026-12-25"
+  },
+  {
+   "n": "環水公園のオブジェ（富山環水公園聖誕樹）",
+   "c": "36.7079560, 137.2137660",
+   "t": "菇點",
+   "where": "日本・富山",
+   "d": "菇點（貼文當時是小藍色蘑菇），金色聖誕樹燈飾與水面倒影；原作者用黃皮。",
+   "src": "Threads @mary29tw",
+   "url": "https://www.threads.com/@mary29tw/post/DhWULVaGFGW",
+   "added": "2026-12-25"
+  },
+  {
+   "n": "レッサーパンダ舎（小貓熊）",
+   "c": "35.998962, 139.370931",
+   "t": "探測",
+   "where": "日本・埼玉 東松山市",
+   "d": "探測點，小貓熊趴在木欄杆上；⚠️ 原作者 12/25 回覆說已經換片，現在可能拿不到這張。",
+   "src": "Threads @nejiyhc310",
+   "url": "https://www.threads.com/@nejiyhc310/post/DhVtULmGFbh",
+   "added": "2026-12-25"
+  },
+  {
+   "n": "Titlis（鐵力士山）",
+   "c": "46.770648, 8.423264",
+   "t": "花點",
+   "where": "瑞士・恩格爾貝格",
+   "d": "花點，12/25 剛上架的雪山稜線；原作者用白花配白皮，出過倒掛。",
+   "src": "Threads @pklllu",
+   "url": "https://www.threads.com/@pklllu/post/DhWwXh_kjKt",
+   "added": "2026-12-25"
+  },
+  {
+   "n": "Tree Line By Andy Goldsworthy（森林木線）",
+   "c": "37.793186, -122.448594",
+   "t": "探測",
+   "where": "美國・舊金山 Presidio",
+   "d": "探測點，樹林間的蜿蜒木枝步道；⚠️ 原貼文沒附座標，這是 Google 地圖的作品位置，待確認，掃不到往北試 37.794027, -122.449431。",
+   "src": "Threads @pikwhimsy",
+   "url": "https://www.threads.com/@pikwhimsy/post/DhWrfV-j_l3",
+   "added": "2026-12-25"
   }
  ],
  "weekly": [
