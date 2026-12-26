@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 06:22",
+ "updated": "2026-12-27 06:21",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1241,34 +1241,34 @@
   },
   {
    "date": "2026-12-27",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "舊葦見橋",
-     "c": "35.685411, 139.414071",
-     "t": "花點",
-     "where": "日本・東京（立川）",
-     "d": "位在立川公園棒球場旁、風景優美的花點。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXZWgCFAZVL"
+     "n": "斯科加瀑布（Skógafoss）",
+     "c": "63.5318460, -19.5102030",
+     "t": "菇點",
+     "where": "冰島・南部",
+     "d": "瀑布前掛著彩虹的菇點明信片，冰島經典絕景。",
+     "src": "Threads @fang.0104",
+     "url": "https://www.threads.com/@fang.0104/post/DV5Gu9YkjhM"
     },
     {
-     "n": "天主教橫手教會",
-     "c": "39.3118650, 140.5640610",
+     "n": "聖誕老公公尋寶花點",
+     "c": "34.739894, 135.639450",
      "t": "花點",
-     "where": "日本・秋田",
-     "d": "近百年歷史的教堂，尖頂十字架很上相。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DYM9TLAk-up"
+     "where": "日本・大阪",
+     "d": "附近散落各種造型的聖誕老公公，聖誕週限定氣氛滿點。",
+     "src": "Threads @nani.and.pikmin",
+     "url": "https://www.threads.com/@nani.and.pikmin/post/DhUV1oPmEZx"
     },
     {
-     "n": "故事橋（隱藏片）",
-     "c": "-27.465556, 153.035794",
+     "n": "富士山 夢之大橋（隱藏片）",
+     "c": "35.151805, 138.675994",
      "t": "探測",
-     "where": "澳洲・布里斯本",
-     "d": "難度極低的隱藏明信片。",
-     "src": "Threads @pike_4032914",
-     "url": "https://www.threads.com/@pike_4032914/post/Den4u7dFVmj"
+     "where": "日本・靜岡富士市",
+     "d": "橋上遠眺富士山的隱藏片，玩家實測沒有雜片、CP 值超高。",
+     "src": "Threads @rose851216",
+     "url": "https://www.threads.com/@rose851216/post/Dckwot1ETmO"
     }
    ]
   },
@@ -2382,6 +2382,16 @@
    "src": "Threads @pikwhimsy",
    "url": "https://www.threads.com/@pikwhimsy/post/DhWrfV-j_l3",
    "added": "2026-12-25"
+  },
+  {
+   "n": "牛ヶ淵（阿寺溪谷）",
+   "c": "35.696165, 137.588929",
+   "t": "探測",
+   "where": "日本・長野 大桑村",
+   "d": "探測點（框右下空白，但作者座標標 🍄，附近可能有菇），翡翠綠溪潭與新綠樹林；原作者用三隻藍皮。",
+   "src": "Threads @biteme7878",
+   "url": "https://www.threads.com/@biteme7878/post/DhaSgY3ozj5",
+   "added": "2026-12-26"
   }
  ],
  "weekly": [
