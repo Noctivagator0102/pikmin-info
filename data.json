@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 06:21",
+ "updated": "2026-12-28 06:22",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1274,34 +1274,34 @@
   },
   {
    "date": "2026-12-28",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "鋼鐵人",
-     "c": "36.146587, 128.711447",
+     "n": "雪人壁畫",
+     "c": "0.6104, -80.0166",
      "t": "菇點",
-     "where": "韓國・慶尚北道",
-     "d": "鋼鐵人造型的菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "where": "厄瓜多",
+     "d": "赤道國家也有雪人！配 12 月特殊框很應景的壁畫菇點。",
+     "src": "Threads @hollypikmin",
+     "url": "https://www.threads.com/@hollypikmin/post/DhcrdgmEnxx"
     },
     {
-     "n": "蔚山夕陽花點",
-     "c": "35.3560320, 129.3395570",
+     "n": "克羅埃西亞雪景花點",
+     "c": "44.900000, 15.611943",
      "t": "花點",
-     "where": "韓國・蔚山",
-     "d": "明信片從藍天更新成夕陽版本的花點。",
-     "src": "Threads @pikmin.vio",
-     "url": "https://www.threads.com/@pikmin.vio/post/DY54Hl1kt_T"
+     "where": "克羅埃西亞",
+     "d": "白雪覆蓋的冬日美景花點，附近還有好幾張漂亮花點可順手收。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DhLG9DxGMNR"
     },
     {
-     "n": "秋日橘黃隱藏片",
-     "c": "36.126390, -79.836093",
+     "n": "加拿大秋日隱藏片",
+     "c": "42.978048, -81.059507",
      "t": "探測",
-     "where": "美國・北卡羅來納",
-     "d": "秋色橘黃的隱藏明信片，換附近三個花點就出。",
-     "src": "Threads @pikmin_pufferfish",
-     "url": "https://www.threads.com/@pikmin_pufferfish/post/Ddd9sDrmBty"
+     "where": "加拿大・安大略",
+     "d": "橘紅秋景的隱藏片，玩家實測一個免費探測器就掃到，算友善。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DfU65YRk7iI"
     }
    ]
   },
@@ -2455,6 +2455,36 @@
    "src": "Threads @xin3743",
    "url": "https://www.threads.com/@xin3743/post/DhapOGEH6FH",
    "added": "2026-12-27"
+  },
+  {
+   "n": "浦町神明宮",
+   "c": "40.821227, 140.751553",
+   "t": "菇點",
+   "where": "日本・青森 青森市",
+   "d": "菇點（小粉紅色蘑菇），星空下的鳥居與成排點亮的燈籠；原作者用大吉籤飾品的紫皮，出過大頭。",
+   "src": "Threads @pikmin.vio",
+   "url": "https://www.threads.com/@pikmin.vio/post/Dhb_ssUkp8u",
+   "added": "2026-12-27"
+  },
+  {
+   "n": "Glowing Spheres at Airport（機場發光球體）",
+   "c": "45.7312140, 16.0597930",
+   "t": "菇點",
+   "where": "克羅埃西亞・札格瑞布機場（大戈里察）",
+   "d": "菇點（小冰藍蘑菇），夜晚草地上的綠色發光球體，光影像煙火散開；原作者用葉子帽飾品的藍皮，出過大頭。",
+   "src": "Threads @snowsnow0306",
+   "url": "https://www.threads.com/@snowsnow0306/post/Dhc3ZfEn9FL",
+   "added": "2026-12-27"
+  },
+  {
+   "n": "Ostseeschaukel #Heiligenhafen（波羅的海鞦韆）",
+   "c": "54.381366, 10.977027",
+   "t": "花點",
+   "where": "德國・海利根港",
+   "d": "花點，立在海中的木架鞦韆配橘紅色夕陽；原作者用五隻白皮配藍花。",
+   "src": "Threads @rose0110__",
+   "url": "https://www.threads.com/@rose0110__/post/DhdM8ldI0AB",
+   "added": "2026-12-28"
   }
  ],
  "weekly": [
