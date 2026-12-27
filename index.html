@@ -159,7 +159,8 @@ a.lnk{color:var(--g);font-size:14px;font-weight:700;text-decoration:none;display
 .cmpct .grid{gap:8px}.tight{padding:10px 12px;gap:4px;border-radius:16px}.card.tight h3{font-size:16px;line-height:1.35;flex:1}.tight .txt{font-size:14px;line-height:1.45;color:var(--mut)}
 .tight .hd2{display:flex;gap:8px;align-items:flex-start}.tight .chip{flex:none;display:flex;align-items:center;gap:3px;padding:2px 10px}
 .tight .ft{display:flex;gap:4px;align-items:stretch;margin-top:4px}.tight .ib{width:38px;height:40px;border-radius:12px;flex:none}
-.tight .rm{width:44px;height:40px;margin:-9px -11px -9px 0;background:transparent}
+.tight .hd2 .ib{width:44px;height:40px;margin:-8px -10px -8px 0;background:transparent}.tight .hd2 .ib svg{width:21px;height:21px}
+.card.tight{transition:opacity .2s}.card.pend{opacity:.45}
 .cc{min-height:48px;padding:0 14px!important}.tight .cc{flex:1;min-height:40px;padding:0 8px!important}
 .cc{width:100%;border:0;border-radius:12px;background:var(--gs);color:var(--g);display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left}.tight .cc .mono{font-size:12.5px;line-height:1.25;color:var(--ink)}.tight .cc svg{width:16px;height:16px}
 /* 類型修正：點一下類型圖示就換下一個 */
@@ -194,7 +195,7 @@ const TI={"菇點":"mush","花點":"flower","探測":"radar"};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const RESET="2026-12-14a";if(store.get("pk_reset","")!==RESET){store.set("pk_done",[]);store.set("pk_got",{});store.set("pk_reset",RESET)}
 let D=null,done=store.get("pk_done",[]),got=store.get("pk_got",{}),favs=store.get("pk_favs",[]),ftype="花點";
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1500)};
+const toast=(m,ms=1500)=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),ms)};
 async function copy(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
  toast(ok?"已複製！":"請長按座標手動複製");if(ok&&btn&&btn.classList.contains("big")){const h=btn.innerHTML;btn.innerHTML=ic("ok")+"已複製！";setTimeout(()=>btn.innerHTML=h,1500)}}
 // 每年可重來的常設活動（renew:"yearly"）：週期＝今年 1/1–12/31，進度按年份分開記，跨年自動回來
@@ -290,16 +291,26 @@ function evView(){const o={on:0,soon:1,ended:2};
  return`<div class="sec"><h2>活動資訊</h2><span>${A.length} 個待完成${F.length?`・${F.length} 個已完成`:""}</span></div>${A.length?`<div class="grid">${A.map(evCard).join("")}</div>`:`<div class="empty">目前的活動都完成了</div>`}${F.length?`<div class="dlist">${F.map(evCard).join("")}</div>`:""}`}
 
 /* ---------- 推薦 ---------- */
-const isFav=c=>favs.some(f=>f.c===c);
+// 收藏分頁按掉星星：先變淡，最後一次按掉後 10 秒才真的刪除；期間再按一次就復原
+const pend=new Set();let ptm=0;const PWAIT=10000;
+const isFav=c=>!pend.has(c)&&favs.some(f=>f.c===c);
+const flush=()=>{if(!pend.size)return;const gone=new Set(pend);pend.clear();favs=favs.filter(f=>!gone.has(f.c));store.set("pk_favs",favs);
+ if(cur()!=="fav")return;document.querySelectorAll("#subp .card.pend").forEach(x=>x.remove());
+ const g=$("#subp .grid");if(g&&!g.children.length)$("#subp").innerHTML=subPanel("fav");
+ document.querySelectorAll("#subs [data-sub]").forEach(x=>x.querySelector("small").textContent=favs.filter(f=>f.t===x.dataset.sub).length)};
+const paintStar=c=>{const on=isFav(c);document.querySelectorAll("[data-fav]").forEach(x=>{try{if(JSON.parse(x.dataset.fav).c!==c)return}catch(_){return}
+ x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);const k=x.closest(".card.tight");if(k)k.classList.toggle("pend",pend.has(c))});return on};
+// 原連結：舊收藏沒存連結時，用座標回頭查資料
+const urlOf=s=>{let u=s.url;if(!u&&D){const m=[...(D.pinned||[]),...[...(D.weekly||[]),...(D.daily||[])].flatMap(x=>x.spots||[])].find(p=>p.c===s.c&&p.url);u=m&&m.url}return/^https?:\/\//.test(u||"")?u:""};
 const gmap=c=>`https://www.google.com/maps?q=${encodeURIComponent(c.replace(/\s/g,""))}`;
-const favBtn=s=>`<button class="ib${isFav(s.c)?" on":""}" aria-label="收藏" aria-pressed="${isFav(s.c)}" data-fav="${esc(JSON.stringify({n:s.n,c:s.c,t:kind(s),where:s.where||"",d:s.d||"",url:s.url||""}))}">${ic("star")}</button>`;
+const favBtn=s=>`<button class="ib${isFav(s.c)?" on":""}" aria-label="收藏" aria-pressed="${isFav(s.c)}" data-fav="${esc(JSON.stringify({n:s.n,c:s.c,t:kind(s),where:s.where||"",d:s.d||"",url:urlOf(s)}))}">${ic("star")}</button>`;
 function bigPick(s,i){const t=s.t||"花點";return`<article class="card pick"><div class="pb">
  <div class="row" style="justify-content:space-between;margin:-4px -6px -4px 0">${typeBtn(s)}${favBtn(s)}</div><h3>${esc(s.n)}</h3><div class="where">${ic("pin")}${esc(s.where)}</div><div class="txt">${esc(s.d)}</div>
  <button class="cc" aria-label="複製座標 ${esc(s.c)}" data-copy="${esc(s.c)}"><span class="mono">${esc(s.c)}</span>${ic("copy")}</button></div></article>`}
 function todayView(){const k=iso(T),e=D.daily.find(d=>d.date===k);
  return`<div class="sec"><h2>今日推薦</h2><span>${T.getFullYear()}/${md(T)}・人氣菇點／花點／探測點・永不重複</span></div>${e?`<div class="grid">${e.spots.map(bigPick).join("")}</div>`:`<div class="empty">今天的推薦還沒排進來，週五更新後就會補上。</div>`}`}
 function weekView(){const w=[...D.weekly].filter(x=>pd(x.week)<=T).sort((a,b)=>pd(b.week)-pd(a.week))[0];
- return`<div class="sec"><h2>本週推薦</h2><span>${w?`${md(pd(w.week))} 起這一週・每週五換一批`:""}</span></div>${w?`<div class="cmpct"><div class="grid">${[...w.spots].sort((a,b)=>SUBS.pocket.indexOf(kind(a))-SUBS.pocket.indexOf(kind(b))).map(s=>spotCard(s,false,false,true)).join("")}</div></div>`:`<div class="empty">本週推薦還沒排進來。</div>`}`}
+ return`<div class="sec"><h2>本週推薦</h2><span>${w?`${md(pd(w.week))} 起這一週・每週五換一批`:""}</span></div>${w?`<div class="cmpct"><div class="grid">${[...w.spots].sort((a,b)=>SUBS.pocket.indexOf(kind(a))-SUBS.pocket.indexOf(kind(b))).map(s=>spotCard(s)).join("")}</div></div>`:`<div class="empty">本週推薦還沒排進來。</div>`}`}
 
 /* ---------- 小分頁：點擊切換、再點一次收合，滑動不會觸發 ---------- */
 // 收藏的「未分類」只有裡面有點時才出現
@@ -310,13 +321,13 @@ const pocketList=()=>{const hp=store.get("pk_hidepin",[]);return(D.pinned||[]).f
 const subItems=v=>v==="fav"?favs:pocketList();
 const subOpen=v=>{const o=store.get("pk_sub_"+v,"菇點");return o===""||SUBS[v].includes(o)?o:"菇點"};
 const subPanel=v=>{const o=subOpen(v);if(!o)return`<div class="empty">已收合，點上面的分類展開</div>`;
- const it=subItems(v).filter(f=>f.t===o);return it.length?`<div class="grid">${it.map(f=>spotCard(f,v==="fav",v==="pocket")).join("")}</div>`:`<div class="empty">${v==="fav"?"還沒有收藏"+o:o+"目前沒有待飛的點"}</div>`};
+ const it=subItems(v).filter(f=>f.t===o);return it.length?`<div class="grid">${it.map(f=>spotCard(f,v==="pocket")).join("")}</div>`:`<div class="empty">${v==="fav"?"還沒有收藏"+o:o+"目前沒有待飛的點"}</div>`};
 // 類型修正：存在這台裝置（pk_types：座標→類型），蓋過 data.json 的標記
 const typeBtn=(s,ico)=>{const t=kind(s);return`<button type="button" class="chip${ico?" ico":""}" data-cyc="${esc(s.c)}" data-k="${t}" aria-label="${t}，點一下換類型">${ic(TI[t]||"pin")}${ico?"":esc(t)}</button>`};
 const applyTypes=()=>{const m=store.get("pk_types",{}),fix=p=>{if(TI[m[p.c]])p.t=m[p.c]};(D.pinned||[]).forEach(fix);[...(D.daily||[]),...(D.weekly||[])].forEach(x=>(x.spots||[]).forEach(fix))};
 const setType=(c,t)=>{store.set("pk_types",{...store.get("pk_types",{}),[c]:t});favs=favs.map(f=>f.c===c?{...f,t}:f);store.set("pk_favs",favs);applyTypes()};
-const spotCard=(s,del,pin,tag)=>`<article class="card tight"><div class="hd2">${tag?"":typeBtn(s,true)}<h3>${esc(s.n)}</h3>${tag?typeBtn(s):""}${s.top?`<span class="chip hot">快下架</span>`:""}${del?`<button class="ib rm" style="color:var(--r)" aria-label="刪除" data-del="${esc(s.c)}">${ic("trash")}</button>`:""}</div>${s.where||s.d?`<div class="txt">${esc([s.where,s.d].filter(Boolean).join("・"))}</div>`:""}
- <div class="ft"><button class="cc" aria-label="複製座標 ${esc(s.c)}" data-copy="${esc(s.c)}"><span class="mono">${esc(s.c)}</span>${ic("copy")}</button>${pin?`<button class="ib" aria-label="飛過了，從口袋名單移除" data-hidepin="${esc(s.c)}">${ic("ok")}</button>`:""}${del?"":favBtn(s)}</div></article>`;
+const spotCard=(s,pin)=>{const u=urlOf(s);return`<article class="card tight${pend.has(s.c)?" pend":""}"><div class="hd2">${typeBtn(s,true)}<h3>${esc(s.n)}</h3>${s.top?`<span class="chip hot">快下架</span>`:""}${favBtn(s)}</div>${s.where||s.d?`<div class="txt">${esc([s.where,s.d].filter(Boolean).join("・"))}</div>`:""}
+ <div class="ft"><button class="cc" aria-label="複製座標 ${esc(s.c)}" data-copy="${esc(s.c)}"><span class="mono">${esc(s.c)}</span>${ic("copy")}</button>${pin?`<button class="ib" aria-label="飛過了，從口袋名單移除" data-hidepin="${esc(s.c)}">${ic("ok")}</button>`:""}${u?`<a class="ib" href="${esc(u)}" target="_blank" rel="noopener" draggable="false" aria-label="開啟原連結">${ic("ext")}</a>`:""}</div></article>`};
 const subView=v=>{const o=subOpen(v),L=subItems(v);return `<div class="subs${SUBS[v].length>3?" four":""}" id="subs">${SUBS[v].map(g=>`<button type="button" data-sub="${g}" data-v="${v}" aria-expanded="${g===o}" aria-controls="subp">${TI[g]?ic(TI[g]):""}${g}<small>${L.filter(f=>f.t===g).length}</small></button>`).join("")}</div><div id="subp" class="cmpct">${subPanel(v)}</div>`};
 
 /* ---------- 口袋名單 ---------- */
@@ -345,7 +356,10 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show
 window.addEventListener("hashchange",()=>show(cur()));
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.copy!==undefined)copy(b.dataset.copy,b);
- if(b.dataset.fav){const f=JSON.parse(b.dataset.fav);f.t=store.get("pk_types",{})[f.c]||f.t;favs=isFav(f.c)?favs.filter(x=>x.c!==f.c):[...favs,f];store.set("pk_favs",favs);const on=isFav(f.c);document.querySelectorAll(`[data-fav]`).forEach(x=>{try{if(JSON.parse(x.dataset.fav).c===f.c){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)}}catch(_){}});toast(on?"已加入收藏":"已取消收藏")}
+ if(b.dataset.fav){const f=JSON.parse(b.dataset.fav);f.t=store.get("pk_types",{})[f.c]||f.t;
+  if(pend.delete(f.c)){paintStar(f.c);toast("已復原收藏")}
+  else if(isFav(f.c)&&cur()==="fav"){pend.add(f.c);clearTimeout(ptm);ptm=setTimeout(flush,PWAIT);paintStar(f.c);toast("10 秒後移除，再按星星可復原",4000)}
+  else{favs=isFav(f.c)?favs.filter(x=>x.c!==f.c):[...favs,f];store.set("pk_favs",favs);toast(paintStar(f.c)?"已加入收藏":"已取消收藏")}}
  if(b.dataset.hidepin){const h=store.get("pk_hidepin",[]);store.set("pk_hidepin",[...new Set([...h,b.dataset.hidepin])]);show("pocket");toast("已從口袋名單移除")}
  if(b.id==="addb"){const p=$("#addp");p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden)}
  // 菇點→花點→探測→菇點；卡片先留在原位方便連點，換小分頁或換頁時才歸到新分類
@@ -354,9 +368,8 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
  if(b.dataset.sub){const g=b.dataset.sub,v=b.dataset.v;store.set("pk_sub_"+v,subOpen(v)===g?"":g);const o=subOpen(v),bar=$("#subs"),p=$("#subp");
   bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-expanded",x.dataset.sub===o));p.innerHTML=subPanel(v);
   const y=p.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;if(y<0)scrollBy({top:y-6})}
- if(b.dataset.del){favs=favs.filter(x=>x.c!==b.dataset.del);store.set("pk_favs",favs);show("fav");toast("已刪除")}
  if(b.dataset.type){ftype=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.type===ftype))}
- if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]||f.t==="未分類"?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
+ if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)pend.delete(String(f.c)),m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]||f.t==="未分類"?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
 });
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("more")){const m=d.closest(".card").querySelector(".moretxt");if(m)m.hidden=!d.open;d.querySelector("summary").textContent=d.open?"收合":"詳細"}},true);
 document.addEventListener("change",ev=>{const c=ev.target;
@@ -367,17 +380,19 @@ document.addEventListener("change",ev=>{const c=ev.target;
 document.addEventListener("submit",ev=>{if(ev.target.id!=="ff")return;ev.preventDefault();
  const m=$("#fc").value.replace(/[−－]/g,"-").match(/[+-]?\d+(?:\.\d+)?/g)||[];
  const la=m.length===2?parseFloat(m[0]):NaN,lo=m.length===2?parseFloat(m[1]):NaN;if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){toast("座標數字不對");return}
- const c=`${la}, ${lo}`;if(isFav(c)){toast("這個座標已經收藏過");return}
+ const c=`${la}, ${lo}`;if(pend.delete(c))paintStar(c);if(isFav(c)){toast("這個座標已經收藏過");return}
  store.set("pk_sub_fav",ftype);favs=[...favs,{n:$("#fn").value.trim()||"未命名",c,t:ftype,where:"",d:"",url:""}];store.set("pk_favs",favs);show("fav");toast("已加入收藏")});
 
 /* ---------- 左右滑動切換分頁（手指拖著走，放開後吸附） ---------- */
-{const M=$("#main");let sx=0,sy=0,st=0,dx=0,lock=null,busy=false;
- const skip=t=>t.closest("input,textarea,select,button");
+{const M=$("#main");let sx=0,sy=0,st=0,dx=0,sw=0,lock=null,busy=false;
+ // 卡片上的座標框、按鈕也能滑；小分頁、輸入框與新增表單不行
+ const skip=t=>t.closest("input,textarea,select,.subs,.form");
+ M.addEventListener("click",e=>{if(Date.now()-sw<350){e.preventDefault();e.stopPropagation()}},true);
  M.addEventListener("touchstart",e=>{if(busy||e.touches.length!==1||skip(e.target)){lock="n";return}const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();dx=0;lock=null},{passive:true});
  M.addEventListener("touchmove",e=>{if(lock==="n"||lock==="y")return;const p=e.touches[0],x=p.clientX-sx,y=p.clientY-sy;
   if(lock===null){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2?"x":"y";if(lock==="y")return;M.style.transition="none"}
   e.preventDefault();const i=TABS.indexOf(cur());dx=x;if((i===0&&x>0)||(i===TABS.length-1&&x<0))dx=x*.3;M.style.transform=`translateX(${dx}px)`},{passive:false});
- M.addEventListener("touchend",()=>{if(lock!=="x"){lock=null;return}lock=null;
+ M.addEventListener("touchend",()=>{if(lock!=="x"){lock=null;return}lock=null;sw=Date.now();
   const w=M.clientWidth||innerWidth,v=Math.abs(dx)/Math.max(1,Date.now()-st),i=TABS.indexOf(cur());
   let j=i;if(dx<-w*.22||(dx<-40&&v>.5))j=i+1;else if(dx>w*.22||(dx>40&&v>.5))j=i-1;
   M.style.transition="transform .18s ease-out,opacity .18s ease-out";
