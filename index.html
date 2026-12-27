@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>皮克敏情報站</title>
 <meta name="claude:search" content="Pikmin Bloom event tracker: a continuous horizontal event timeline, event cards with one-tap coordinate copying, daily and weekly postcard spot picks from player shares, and a favorites folder grouped by mushroom, flower and exploration spots. Cream and leaf-green game-guide look made for a tablet home screen.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,6 +22,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e3,#141a26);--card:light-dark(#fffdf6,#1b2231);--soft:light-dark(#f1ead6,#262f40);--ink:light-dark(#2b2a20,#eef0f4);--mut:light-dark(#7a7563,#9aa3b3);--g:light-dark(#3f8f3a,#86cc7e);--gs:light-dark(#e3efd9,#22342c);--y:light-dark(#e0ae2a,#e8c77a);--v:light-dark(#7b4fb8,#c7a3e8);--pk:#e58fb6;--r:light-dark(#d0463b,#f0a070);--line:light-dark(#e6dcc3,#2c3547);--on:light-dark(#fff,#14200f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 h1,h2,h3,.r{font-family:"M PLUS Rounded 1c","Noto Sans TC",sans-serif}
 button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
