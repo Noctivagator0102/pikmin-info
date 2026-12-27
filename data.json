@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 06:22",
+ "updated": "2026-12-28 07:57",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -333,12 +333,12 @@
    "start": "2026-05-01",
    "end": "2027-03-31",
    "tz": "日本時間",
-   "where": "日本・廣島 宮島SA（上行）",
+   "where": "日本・廣島 宮島SA（下行）",
    "tags": [
     "金盆",
     "限定明信片"
    ],
-   "detail": "服務區內多個特殊地點，可拿明信片與飾品金盆。",
+   "detail": "山陽自動車道宮島服務區（下行）的 Pikmin Terrace，共 5 個特殊地點：特設商店給紅色照片鈕扣徽章金盆、鳥居給御神籤飾品金盆（顏色與籤種隨機）、拍照點與皮克敏雕像共 3 處給明信片，全期各限一次。平日 10:00–18:00，假日至 19:00。需 v143 以上。",
    "cd": null,
    "coordTitle": "宮島SA 座標",
    "coords": [
@@ -357,7 +357,8 @@
    ],
    "src": "https://pikminbloom.com/news/april26-miyajimasa",
    "note": [
-    "免費・飾品待補"
+    "免費・滑特殊地點，每點全期限一次",
+    "5 處：徽章、神社（御神籤）、3 處明信片"
    ],
    "coordSrc": "https://www.threads.com/@miln_pig/post/DY1ZiZnj39a"
   },
@@ -1533,6 +1534,105 @@
      "d": "日本和風系的隱藏片。",
      "src": "Threads @hollypikmin",
      "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "天主教橫手教會",
+     "c": "39.3118650, 140.5640610",
+     "t": "花點",
+     "where": "日本・秋田 橫手市",
+     "d": "近百年歷史的教堂尖頂，與淡粉櫻花同框。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DYM9TLAk-up"
+    },
+    {
+     "n": "鋼鐵人菇點",
+     "c": "36.146587, 128.711447",
+     "t": "菇點",
+     "where": "韓國・慶尚北道一帶",
+     "d": "鋼鐵人造型的趣味菇點片。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "極光菇（可探測）",
+     "c": "62.165995, -112.682769",
+     "t": "探測",
+     "where": "加拿大・西北地區",
+     "d": "極光菇點的明信片，用探測器也能拿到。",
+     "src": "Threads @sflower.l",
+     "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "雪地美景花點",
+     "c": "47.579949, 10.744620",
+     "t": "花點",
+     "where": "德國・巴伐利亞 施萬高",
+     "d": "雪地美景系列的花點明信片。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DY1kh8ClPbd"
+    },
+    {
+     "n": "白川鄉展望台",
+     "c": "36.263100, 136.907789",
+     "t": "未分類",
+     "where": "日本・岐阜 白川村",
+     "d": "荻町的白川鄉展望台明信片。",
+     "src": "Threads @hui.chen59",
+     "url": "https://www.threads.com/@hui.chen59/post/DgAhagAI2cn"
+    },
+    {
+     "n": "富士山 御坂（隱藏片）",
+     "c": "35.523661, 138.746998",
+     "t": "探測",
+     "where": "日本・山梨",
+     "d": "富士山美片合集裡的隱藏點。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/DW37-GvmMC0"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "via": "prefill",
+   "spots": [
+    {
+     "n": "希臘夢幻花點",
+     "c": "37.7502200, 23.5301740",
+     "t": "花點",
+     "where": "希臘・愛琴納島",
+     "d": "玩家評為最夢幻的明信片。",
+     "src": "Threads @cindy_life_0622",
+     "url": "https://www.threads.com/@cindy_life_0622/post/DXt_AB5knKp"
+    },
+    {
+     "n": "櫻井二見ヶ浦・夫婦岩の鳥居",
+     "c": "33.63925, 130.19706",
+     "t": "菇點",
+     "where": "日本・福岡 糸島",
+     "d": "夫婦岩與海上鳥居。",
+     "src": "Threads @micoko520",
+     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+    },
+    {
+     "n": "任天堂大阪 瑪利歐（隱藏片）",
+     "c": "34.7016680, 135.4964230",
+     "t": "探測",
+     "where": "日本・大阪 大丸梅田店",
+     "d": "皮克敏與瑪利歐同框的隱藏明信片。",
+     "src": "Threads @pikmin_cat88",
+     "url": "https://www.threads.com/@pikmin_cat88/post/DZNLny0icVR"
     }
    ]
   }
