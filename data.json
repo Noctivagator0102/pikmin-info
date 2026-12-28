@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 07:57",
+ "updated": "2026-12-29 06:24",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1308,34 +1308,34 @@
   },
   {
    "date": "2026-12-29",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "南極企鵝菇點",
-     "c": "-64.8708790, -62.3781470",
+     "n": "冰島維克美菇",
+     "c": "63.4206020, -19.0032280",
      "t": "菇點",
-     "where": "南極・南極半島",
-     "d": "少見的企鵝主題明信片，收集企鵝系列的首選。",
-     "src": "Threads @cindy_life_0622",
-     "url": "https://www.threads.com/@cindy_life_0622/post/DYjoiuMkuI3"
+     "where": "冰島・南部 維克",
+     "d": "冰島南岸小鎮的美景巨菇，冬天打正應景。",
+     "src": "Threads @pikmin.ak_47 美🍄座標 #7",
+     "url": "https://www.threads.com/@pikmin.ak_47/post/DaMzwGOkxH2"
     },
     {
-     "n": "白鹿菇點",
-     "c": "38.3752730, 141.4398010",
-     "t": "菇點",
-     "where": "日本・宮城石卷 牡鹿半島",
-     "d": "海岸邊高 6 公尺的純白雄鹿雕塑，氛圍神聖又超現實。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DaFsUJRgWgV"
+     "n": "德國波羅的海花點",
+     "c": "54.381366, 10.977027",
+     "t": "花點",
+     "where": "德國・什勒斯維希-霍爾斯坦",
+     "d": "昨天剛被分享的漂亮花點，波羅的海岸邊風景。",
+     "src": "Threads @rose0110__",
+     "url": "https://www.threads.com/@rose0110__/post/DhdM8ldI0AB"
     },
     {
-     "n": "水產公園（수산공원）",
-     "c": "37.642826, 126.546455",
-     "t": "菇點",
-     "where": "韓國・京畿道金浦",
-     "d": "鯨魚意象的韓國水產公園菇點明信片。",
-     "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "n": "東京練馬隱藏片",
+     "c": "35.744444, 139.645517",
+     "t": "探測",
+     "where": "日本・東京 練馬",
+     "d": "雜片很少的探測點，掃兩次就出隱藏片。",
+     "src": "Threads @rose851216",
+     "url": "https://www.threads.com/@rose851216/post/DeWR13iE3KZ"
     }
    ]
   },
@@ -2584,6 +2584,26 @@
    "d": "花點，立在海中的木架鞦韆配橘紅色夕陽；原作者用五隻白皮配藍花。",
    "src": "Threads @rose0110__",
    "url": "https://www.threads.com/@rose0110__/post/DhdM8ldI0AB",
+   "added": "2026-12-28"
+  },
+  {
+   "n": "月読神社鳥居",
+   "c": "34.996641, 135.686474",
+   "t": "花點",
+   "where": "日本・京都 京都市 松室山添町",
+   "d": "花點，朱紅鳥居配金黃翠綠的山林；原作者用黃皮配橘色百合。",
+   "src": "Threads @toby.strawberry1112",
+   "url": "https://www.threads.com/@toby.strawberry1112/post/DhdYD0Uk9le",
+   "added": "2026-12-28"
+  },
+  {
+   "n": "西芳寺庭園（苔寺）",
+   "c": "34.992484, 135.684158",
+   "t": "花點",
+   "where": "日本・京都 京都市",
+   "d": "花點，青苔庭園與倒映樹林的水池；原作者用黃皮（擬餌飾品）配黃花。",
+   "src": "Threads @toby.strawberry1112",
+   "url": "https://www.threads.com/@toby.strawberry1112/post/DhdYD0Uk9le",
    "added": "2026-12-28"
   }
  ],
