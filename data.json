@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 15:08",
+ "updated": "2026-12-30 06:21",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1371,34 +1371,34 @@
   },
   {
    "date": "2026-12-30",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "天空的迴響菇點",
-     "c": "34.1533860, 135.6042340",
+     "n": "高千穗大橋西詰",
+     "c": "32.7032, 131.3005",
      "t": "菇點",
-     "where": "日本・奈良 野迫川村",
-     "d": "鶴姬公園展望台的鐘塔與白色風車，夜裡能看到完整星空。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXQ1kQbApv9"
+     "where": "日本・宮崎 高千穗町",
+     "d": "玄武岩峭壁夾著碧綠五瀨川與真名井瀑布的峽谷菇點。",
+     "src": "Threads @beverlyc.pikmin",
+     "url": "https://www.threads.com/@beverlyc.pikmin/post/DhUBjzJCsMh"
     },
     {
-     "n": "聖科洛曼教堂花點",
-     "c": "47.5787200, 10.7493900",
+     "n": "什科茨揚洞群花點",
+     "c": "45.664148, 13.989904",
      "t": "花點",
-     "where": "德國・施萬高",
-     "d": "以阿爾卑斯山為背景的千年巴洛克小教堂。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DXOxthpgRA3"
+     "where": "斯洛維尼亞・什科茨揚",
+     "d": "神秘洞穴系列的花點明信片，洞內光線很夢幻。",
+     "src": "Threads @wow0_5o",
+     "url": "https://www.threads.com/@wow0_5o/post/DfCcHVJlPVq"
     },
     {
-     "n": "海金剛菇點",
-     "c": "33.4618880, 135.8537690",
-     "t": "菇點",
-     "where": "日本・和歌山串本 大島",
-     "d": "太平洋浪花拍打尖塔般黑色岩壁的斷崖奇景。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DaYDVxcAXAJ"
+     "n": "teamLab Phenomena 阿布達比（隱藏片）",
+     "c": "24.528041, 54.405246",
+     "t": "探測",
+     "where": "阿聯・阿布達比",
+     "d": "teamLab 的隱藏明信片，難度很低，一個點可探到相鄰兩張。",
+     "src": "Threads @pike_4032914",
+     "url": "https://www.threads.com/@pike_4032914/post/DZeWjgsktgq"
     }
    ]
   },
@@ -2695,6 +2695,36 @@
    "src": "Threads @peri.20262026",
    "url": "https://www.threads.com/@peri.20262026/post/Dhgs6lAE6A-",
    "added": "2026-12-29"
+  },
+  {
+   "n": "Zamek Królewski w Warszawie（華沙皇家城堡）",
+   "c": "52.247723, 21.014232",
+   "t": "探測",
+   "where": "波蘭・華沙 城堡廣場",
+   "d": "探測點，夕陽下的紅磚皇家城堡與齊格蒙特圓柱；原作者用三隻紅皮。",
+   "src": "Threads @jayee._.e",
+   "url": "https://www.threads.com/@jayee._.e/post/DhiSRVKE8j8",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Boat Sheds（奧拉基船屋）",
+   "c": "-36.854438, 174.806179",
+   "t": "菇點",
+   "where": "紐西蘭・奧克蘭 Ōrākei",
+   "d": "菇點，碧綠水面上一整排黃白色小船屋；原作者用冰皮（冰淇淋飾品）配色。",
+   "src": "Threads @yutzaiwulala",
+   "url": "https://www.threads.com/@yutzaiwulala/post/DhiAlf0I3Rx",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Patalya Lakeside Resort Hotel（湖濱飯店）",
+   "c": "39.778513, 32.781228",
+   "t": "菇點",
+   "where": "土耳其・安卡拉 Gölbaşı",
+   "d": "菇點，金黃燈光的湖濱飯店夜景與水面倒影；原作者用黃皮（金幣飾品）。",
+   "src": "Threads @s11152o2",
+   "url": "https://www.threads.com/@s11152o2/post/DhiA9tFHy14",
+   "added": "2026-12-30"
   }
  ],
  "weekly": [
@@ -2922,5 +2952,12 @@
     }
    ]
   }
+ ],
+ "newsSeen": [
+  "jan27-wagashi",
+  "jan27-flowerforecast",
+  "feb27-challengeanywhere",
+  "jan27-pikminbloomjourney-taipei",
+  "dec26-hk-winterminiwalk"
  ]
 }
