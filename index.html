@@ -63,6 +63,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px;fill:none;stroke:curr
 .bar{position:absolute;height:10px;border-radius:99px;background:var(--g)}
 .bar.k-month{background:var(--y)}.bar.k-cd{background:var(--v);z-index:2}.bar.k-mush{background:var(--pk);z-index:1}.bar.k-blank{background:transparent;border:1.5px dashed var(--mut);box-sizing:border-box}.bar.k-ended{background:var(--mut);opacity:.5}
 .lab{position:absolute;font-size:14px;white-space:nowrap;display:flex;gap:8px;align-items:baseline}
+.lab,.mh{z-index:3}.past{position:absolute;left:0;top:22px;bottom:0;z-index:2;background:var(--bg);opacity:.62;pointer-events:none}
 .lab b{font-weight:700}.lab .dt{color:var(--g);font-weight:700}.lab .left{color:var(--r);font-size:13px}
 .lab.dim{color:var(--mut)}
 .bar.thin{height:6px;background:var(--mut);opacity:.35}.fin{position:absolute;z-index:2;display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--mut)}.fin svg.i{width:14px;height:14px}
@@ -213,18 +214,22 @@ const chipOf=e=>{const st=status(e),en=EE(e),s=ES(e);return st==="ended"?`<span 
 /* ---------- 時間軸（連續橫向） ---------- */
 const MAXL=5;let tlOpen=false;
 function drawTL(){
- const R0=pd(D.range[0]),R1=pd(D.range[1]),n=diff(R0,R1)+1,W=Math.max(22,Math.min(30,Math.round(($("#tlbox").clientWidth||700)/32)));
+ // 時間軸永遠從 PAST 天前開始，每天自動往前推；過去的部分蓋一層淡色
+ const PAST=7,R0=new Date(T.getFullYear(),T.getMonth(),T.getDate()-PAST),R1=new Date(Math.max(pd(D.range[1]),T.getTime()+30*DAY)),n=diff(R0,R1)+1,W=Math.max(22,Math.min(30,Math.round(($("#tlbox").clientWidth||700)/32)));
  const x=d=>Math.max(0,Math.min(n,diff(R0,d)))*W;
  let h="";
  // 日期列：月份＋每 5 天一個日期
  for(let i=0;i<n;i++){const d=new Date(R0.getTime()+i*DAY);
-  if(d.getDate()===1||i===0)h+=`<div class="mh" style="left:${i*W}px">${d.getFullYear()}年${d.getMonth()+1}月</div><div class="mline" style="left:${i*W}px;top:22px"></div>`;
+  const near=i===0&&new Date(R0.getTime()+Math.ceil(110/W)*DAY).getMonth()!==d.getMonth();
+  if(d.getDate()===1||i===0)h+=`${near?"":`<div class="mh" style="left:${i*W}px">${d.getFullYear()}年${d.getMonth()+1}月</div>`}<div class="mline" style="left:${i*W}px;top:22px"></div>`;
   if(d.getDate()%5===1&&d.getDate()<31)h+=`<div class="dn" style="left:${i*W}px;width:${W}px">${d.getDate()}</div>`}
  // 第一列：當月主活動（線在上、文字在下；社群日與巨菇疊在同一條，用顏色表示）
  const ty=72;h+=`<div class="trk" style="top:${ty}px;width:${n*W}px"></div>`;
- D.main.forEach(m=>{const l=x(pd(m.start)),r=x(new Date(pd(m.end).getTime()+DAY));h+=`<div class="bar k-${esc(m.kind)}" style="top:${ty}px;left:${l}px;width:${Math.max(r-l,4)}px" title="${esc(m.label)}"></div>`});
- D.main.filter(m=>m.kind==="month"||m.kind==="blank").forEach(m=>{const s=pd(m.start),e=pd(m.end);const sub=m.kind==="month"?D.main.filter(k=>k.kind==="cd"&&pd(k.start)>=s&&pd(k.start)<=e).map(k=>` <span style="color:var(--v);font-weight:700">・社群日 ${md(pd(k.start))}–${md(pd(k.end))}</span>`).join(""):"";
-  h+=`<div class="lab${m.kind==="blank"?" dim":""}" style="top:${ty+16}px;left:${x(s)}px">${m.kind==="month"?`<span class="dt">${md(s)}–${md(e)}</span><b>${esc(m.label)}</b>${sub}`:esc(m.label)}</div>`});
+ const MN=D.main.filter(m=>pd(m.end)>=R0&&pd(m.start)<=R1);
+ MN.forEach(m=>{const l=x(pd(m.start)),r=x(new Date(pd(m.end).getTime()+DAY));h+=`<div class="bar k-${esc(m.kind)}" style="top:${ty}px;left:${l}px;width:${Math.max(r-l,4)}px" title="${esc(m.label)}"></div>`});
+ // 已結束的主活動不再寫字；字太長時截在下一個主活動之前
+ MN.filter(m=>(m.kind==="month"||m.kind==="blank")&&pd(m.end)>=T).sort((a,b)=>pd(a.start)-pd(b.start)).forEach((m,i,A)=>{const s=pd(m.start),e=pd(m.end),mw=A[i+1]?Math.max(0,x(pd(A[i+1].start))-x(s)-8)+"px":"none";
+  h+=`<div class="lab${m.kind==="blank"?" dim":""}" style="top:${ty+16}px;left:${x(s)}px;max-width:${mw};overflow:hidden">${m.kind==="month"?`<span class="dt">${md(s)}–${md(e)}</span><b>${esc(m.label)}</b>`:esc(m.label)}</div>`});
  if(T>=R0&&T<=R1)h+=`<div class="today" style="left:${diff(R0,T)*W+W/2}px;top:${ty-24}px">今天</div>`;
  let y=ty+56;
  // 其餘活動：只畫還有東西可拿的，依「下一個時間節點」排（還沒開始看開始日、進行中看結束日），越近越上面；
@@ -259,6 +264,7 @@ function drawTL(){
  const fb=$("#tlfold"),many=tlOpen||folded.length>0;
  fb.hidden=!many;
  if(many){fb.innerHTML=tlOpen?ic("plus","x"):ic("plus")+folded.length;const t=tlOpen?"收起":`展開另外 ${folded.length} 個活動：${folded.map(e=>e.short||e.name).join("、")}`;fb.title=t;fb.setAttribute("aria-label",t)}
+ h+=`<div class="past" style="width:${diff(R0,T)*W}px"></div>`;
  const tl=$("#tl");tl.innerHTML=h;tl.style.width=n*W+"px";tl.style.height=y+"px";
  const bx=$("#tlbox"),tx=diff(R0,T)*W;bx.scrollLeft=tx>bx.clientWidth-120?tx-120:0;
 }
