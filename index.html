@@ -304,9 +304,9 @@ const paintStar=c=>{const on=isFav(c);document.querySelectorAll("[data-fav]").fo
 const urlOf=s=>{let u=s.url;if(!u&&D){const m=[...(D.pinned||[]),...[...(D.weekly||[]),...(D.daily||[])].flatMap(x=>x.spots||[])].find(p=>p.c===s.c&&p.url);u=m&&m.url}return/^https?:\/\//.test(u||"")?u:""};
 const gmap=c=>`https://www.google.com/maps?q=${encodeURIComponent(c.replace(/\s/g,""))}`;
 const favBtn=s=>`<button class="ib${isFav(s.c)?" on":""}" aria-label="收藏" aria-pressed="${isFav(s.c)}" data-fav="${esc(JSON.stringify({n:s.n,c:s.c,t:kind(s),where:s.where||"",d:s.d||"",url:urlOf(s)}))}">${ic("star")}</button>`;
-function bigPick(s,i){const t=s.t||"花點";return`<article class="card pick"><div class="pb">
+function bigPick(s,i){const u=urlOf(s);return`<article class="card pick"><div class="pb">
  <div class="row" style="justify-content:space-between;margin:-4px -6px -4px 0">${typeBtn(s)}${favBtn(s)}</div><h3>${esc(s.n)}</h3><div class="where">${ic("pin")}${esc(s.where)}</div><div class="txt">${esc(s.d)}</div>
- <button class="cc" aria-label="複製座標 ${esc(s.c)}" data-copy="${esc(s.c)}"><span class="mono">${esc(s.c)}</span>${ic("copy")}</button></div></article>`}
+ <div style="display:flex;gap:6px;align-items:stretch"><button class="cc" style="flex:1" aria-label="複製座標 ${esc(s.c)}" data-copy="${esc(s.c)}"><span class="mono">${esc(s.c)}</span>${ic("copy")}</button>${u?`<a class="ib" style="width:48px;height:auto;min-height:48px;flex:none;border-radius:12px;color:var(--g)" href="${esc(u)}" target="_blank" rel="noopener" draggable="false" aria-label="開啟資料來源">${ic("ext")}</a>`:""}</div></div></article>`}
 function todayView(){const k=iso(T),e=D.daily.find(d=>d.date===k);
  return`<div class="sec"><h2>今日推薦</h2><span>${T.getFullYear()}/${md(T)}・人氣菇點／花點／探測點・永不重複</span></div>${e?`<div class="grid">${e.spots.map(bigPick).join("")}</div>`:`<div class="empty">今天的推薦還沒排進來，週五更新後就會補上。</div>`}`}
 function weekView(){const w=[...D.weekly].filter(x=>pd(x.week)<=T).sort((a,b)=>pd(b.week)-pd(a.week))[0];
