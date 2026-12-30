@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 09:50",
+ "updated": "2026-12-31 06:20",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1464,37 +1464,34 @@
   },
   {
    "date": "2026-12-31",
-   "via": "prefill",
+   "via": "threads",
    "spots": [
     {
-     "n": "極光花點",
-     "c": "45.826738, 8.381558",
+     "n": "絕美上高地",
+     "c": "36.247050, 137.634932",
      "t": "花點",
-     "g": "天空系列",
-     "where": "義大利・皮埃蒙特",
-     "d": "畫面是極光的花點明信片。",
-     "src": "Threads @sflower.l",
-     "url": "https://www.threads.com/@sflower.l/post/DYbUDvhkQsB"
+     "where": "日本・長野 上高地",
+     "d": "北阿爾卑斯山景的上高地花點，玩家大推的絕美風景片。",
+     "src": "Threads @prettylife531",
+     "url": "https://www.threads.com/@prettylife531/post/Dfjdg4UncVz"
     },
     {
-     "n": "東山觀音堂",
-     "c": "35.295830, 138.959259",
+     "n": "赤道會議中心",
+     "c": "-0.621870, 73.096378",
      "t": "菇點",
-     "g": "神社/寺廟",
-     "where": "日本・靜岡御殿場",
-     "d": "日本和風系明信片，觀音堂主題。",
+     "where": "馬爾地夫・阿杜環礁",
+     "d": "熱帶海島的菇點明信片，跨年想看點南國陽光就選它。",
      "src": "Threads @hollypikmin",
-     "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
+     "url": "https://www.threads.com/@hollypikmin/post/DehD05nEvWt"
     },
     {
-     "n": "雪梨歌劇院（隱藏片）",
-     "c": "-33.856784, 151.215297",
+     "n": "布達佩斯（隱藏片）",
+     "c": "47.4962678, 19.0396231",
      "t": "探測",
-     "g": "建築物",
-     "where": "澳洲・新南威爾斯 雪梨",
-     "d": "雪梨歌劇院的隱藏片，玩家實測要多掃幾次探測器。",
-     "src": "Threads @hui.chen59",
-     "url": "https://www.threads.com/@hui.chen59/post/DeS3IIqAe86"
+     "where": "匈牙利・布達佩斯",
+     "d": "布達城堡一帶的隱藏片，玩家探測出三張都很好看。",
+     "src": "Threads @pikmin.vio",
+     "url": "https://www.threads.com/@pikmin.vio/post/DaF4CnwFJve"
     }
    ]
   },
@@ -2957,6 +2954,72 @@
    "where": "日本・東京 台東區 花川戶",
    "d": "花點，昏黃燈光下的老派小店，乾燥花圈、長木桌和黑框格窗；配五隻甜點飾品的皮克敏很搭。",
    "src": "使用者提供",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Kościół Pod Wezwaniem Wszystkich Świętych（華沙諸聖堂）",
+   "c": "52.235490, 21.003601",
+   "t": "探測",
+   "g": "建築物",
+   "where": "波蘭・華沙 格日博夫斯基廣場",
+   "d": "探測點，夜裡點燈的老教堂與玻璃高樓一起倒映在水池；雜片約 20 張，原作者用兩隻藍皮（鑰匙飾品）配淺藍花。",
+   "src": "Threads @jayee._.e",
+   "url": "https://www.threads.com/@jayee._.e/post/Dhj426eE9Ms",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "うんこミュージアムNAGOYA（名古屋便便博物館）",
+   "c": "35.109176, 136.882537",
+   "t": "菇點",
+   "g": "色彩繽紛",
+   "where": "日本・愛知 名古屋 港明",
+   "d": "菇點，粉紅房間裡掛滿彩色便便，中間一大杯長眼睛的粉紅霜淇淋便便。",
+   "src": "Threads @doctor_celery",
+   "url": "https://www.threads.com/@doctor_celery/post/Dhj7UFTIxvG",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Länkipohjan Uimaranta（蘭基波赫亞湖畔泳灘）",
+   "c": "61.732893, 24.772206",
+   "t": "菇點",
+   "g": "湖泊",
+   "where": "芬蘭・Längelmäki",
+   "d": "菇點，白樺樹、開滿小白花的草地與湖畔沙灘；原作者用五隻橡實飾品的黃皮。",
+   "src": "Threads @liao.10524",
+   "url": "https://www.threads.com/@liao.10524/post/DhkdRWMmZV2",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Kings Cross Platform 9 3/4（哈利波特 9¾ 月台）",
+   "c": "51.53229, -0.123971",
+   "t": "探測",
+   "g": "建築物",
+   "where": "英國・倫敦 國王十字車站",
+   "d": "探測點，磚牆前的行李推車和籠中嘿美；隱藏片，原作者先換掉 13 張花點片，探到第 25 張才出現，用三隻巫師帽黃皮。",
+   "src": "Threads @larimar1204",
+   "url": "https://www.threads.com/@larimar1204/post/Dhjt9mxkiQe",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Plataforma 9 3/4 Hogwarts Express - Kings Cross PVH（巴西版 9¾ 月台）",
+   "c": "-8.759377, -63.898651",
+   "t": "花點",
+   "g": "建築物",
+   "where": "巴西・波多韋柳 São Cristóvão",
+   "d": "花點，夜裡的紅磚牆、行李推車和籠中嘿美，上方有 Hogwarts Express 招牌；原作者用巫師帽黃皮配紫色薊花。",
+   "src": "Threads @888fu.77",
+   "url": "https://www.threads.com/@888fu.77/post/Dhj-nBkE0zr",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Club 1C Sign（中環送信嘿美）",
+   "c": "22.285258, 114.157519",
+   "t": "花點",
+   "g": "藝術品",
+   "where": "香港・中環",
+   "d": "花點，商場中庭裡展翅送信的白色貓頭鷹，爪下抓著一封蠟封信，很像哈利波特的嘿美。",
+   "src": "Threads @mistylhime",
+   "url": "https://www.threads.com/@mistylhime/post/Dhj8lpvo9Xk",
    "added": "2026-12-30"
   }
  ],
