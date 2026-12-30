@@ -308,19 +308,12 @@ const paintStar=c=>{const on=isFav(c);document.querySelectorAll("[data-fav]").fo
  x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);const k=x.closest(".card.tight");if(k)k.classList.toggle("pend",pend.has(c))});return on};
 // 原連結：舊收藏沒存連結時，用座標回頭查資料
 const urlOf=s=>{let u=s.url;if(!u&&D){const m=[...(D.pinned||[]),...[...(D.weekly||[]),...(D.daily||[])].flatMap(x=>x.spots||[])].find(p=>p.c===s.c&&p.url);u=m&&m.url}return/^https?:\/\//.test(u||"")?u:""};
-// 共用身分：座標差約 10 公尺內就是同一個點，推薦、口袋、收藏共用星星與類型；名稱與小字以口袋名單為準
-const near=(a,b)=>{const [x,y]=String(a).split(",").map(Number),[u,v]=String(b).split(",").map(Number);return Math.abs(x-u)<1e-4&&Math.abs(y-v)*Math.cos(x*Math.PI/180)<1e-4};
-const allSpots=()=>[...(D.weekly||[]),...(D.daily||[])].flatMap(x=>x.spots||[]);
-const canon=c=>{const m=[...(D.pinned||[]),...favs,...allSpots()].find(p=>near(p.c,c));return m?m.c:c};
-const linkSpots=()=>{const P=D.pinned||[],ty=store.get("pk_types",{}),raw=JSON.stringify(favs);
- const own=(s,m)=>({...s,n:m.n,c:m.c,where:m.where||s.where||"",d:m.d||s.d||"",url:m.url||s.url||""});
- const m=new Map();favs.forEach(f=>{const q=P.find(x=>near(x.c,f.c));if(q){const k=kind(q);f=own({...f,t:TI[k]?k:f.t},q)}else{const e=[...m.values()].find(x=>near(x.c,f.c));if(e)return}if(!m.has(f.c))m.set(f.c,f)});favs=[...m.values()];
- const seen=[];allSpots().forEach(s=>{const q=P.find(x=>near(x.c,s.c));if(q){const k=kind(q);if(!TI[k]&&TI[s.t])q.t=s.t;Object.assign(s,own(s,q),{t:kind(q)});if(q.top)s.top=true;return}
-  const e=[...favs,...seen].find(x=>near(x.c,s.c));if(e)s.c=e.c;else seen.push(s)});
- const nt={};Object.keys(ty).forEach(k=>{const c=canon(k);if(!(c in nt)||c===k)nt[c]=ty[k]});
- favs=favs.map(f=>TI[nt[f.c]]?{...f,t:nt[f.c]}:f);
- if(JSON.stringify(favs)!==raw){if(!store.get("pk_favs_bak",null))store.set("pk_favs_bak",JSON.parse(raw));store.set("pk_favs",favs)}
- store.set("pk_types",nt);store.set("pk_hidepin",[...new Set(store.get("pk_hidepin",[]).map(canon))]);applyTypes()};
+// 還原 12/30 共用卡片版本改過的收藏：名稱、座標、說明回到整理前；之後新增或刪除的照現在的狀態
+const undoLink=()=>{const B=store.get("pk_favs_bak",null);if(!Array.isArray(B))return;
+ const near=(a,b)=>{const [x,y]=String(a).split(",").map(Number),[u,v]=String(b).split(",").map(Number);return Math.abs(x-u)<1e-4&&Math.abs(y-v)*Math.cos(x*Math.PI/180)<1e-4};
+ const ty=store.get("pk_types",{});
+ const back=B.filter(b=>favs.some(f=>near(f.c,b.c))).map(b=>{const t=ty[b.c]||ty[favs.find(f=>near(f.c,b.c)).c];return TI[t]?{...b,t}:b});
+ favs=[...back,...favs.filter(f=>!B.some(b=>near(f.c,b.c)))];store.set("pk_favs",favs);store.set("pk_favs_bak",null)};
 // 你的清單：每天從口袋名單＋收藏挑 1 個。快下架優先（7 天內不重複），再來是沒推過的，最後是最久沒推的
 const minePick=(k,used)=>{const hp=store.get("pk_hidepin",[]),L=pocketList(),pool=[...L,...favs.filter(f=>!hp.includes(f.c)&&!L.some(p=>p.c===f.c))].filter(p=>!used.includes(p.c));
  if(!pool.length)return null;const M=store.get("pk_mine",{}),seen=M.seen||{};
@@ -397,7 +390,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-expanded",x.dataset.sub===o));p.innerHTML=subPanel(v);
   const y=p.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;if(y<0)scrollBy({top:y-6})}
  if(b.dataset.type){ftype=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.type===ftype))}
- if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)pend.delete(String(f.c)),m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]||f.t==="未分類"?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);linkSpots();show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
+ if(b.id==="impb"){try{const a=JSON.parse($("#imp").value);if(!Array.isArray(a))throw 0;const m=new Map(favs.map(f=>[f.c,f]));a.forEach(f=>{if(f&&f.c)pend.delete(String(f.c)),m.set(String(f.c),{n:String(f.n||"未命名"),c:String(f.c),t:TI[f.t]||f.t==="未分類"?f.t:"花點",where:String(f.where||""),d:String(f.d||""),url:String(f.url||"")})});favs=[...m.values()];store.set("pk_favs",favs);show("fav");toast("已還原")}catch(e){toast("備份格式不對")}}
 });
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("more")){const m=d.closest(".card").querySelector(".moretxt");if(m)m.hidden=!d.open;d.querySelector("summary").textContent=d.open?"收合":"詳細"}},true);
 document.addEventListener("change",ev=>{const c=ev.target;
@@ -408,8 +401,8 @@ document.addEventListener("change",ev=>{const c=ev.target;
 document.addEventListener("submit",ev=>{if(ev.target.id!=="ff")return;ev.preventDefault();
  const m=$("#fc").value.replace(/[−－]/g,"-").match(/[+-]?\d+(?:\.\d+)?/g)||[];
  const la=m.length===2?parseFloat(m[0]):NaN,lo=m.length===2?parseFloat(m[1]):NaN;if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){toast("座標數字不對");return}
- const c=canon(`${la}, ${lo}`);if(pend.delete(c))paintStar(c);if(isFav(c)){toast("這個座標已經收藏過");return}
- store.set("pk_sub_fav",ftype);favs=[...favs,{n:$("#fn").value.trim()||"未命名",c,t:ftype,where:"",d:"",url:""}];store.set("pk_favs",favs);linkSpots();show("fav");toast("已加入收藏")});
+ const c=`${la}, ${lo}`;if(pend.delete(c))paintStar(c);if(isFav(c)){toast("這個座標已經收藏過");return}
+ store.set("pk_sub_fav",ftype);favs=[...favs,{n:$("#fn").value.trim()||"未命名",c,t:ftype,where:"",d:"",url:""}];store.set("pk_favs",favs);show("fav");toast("已加入收藏")});
 
 /* ---------- 左右滑動切換分頁（手指拖著走，放開後吸附） ---------- */
 {const M=$("#main");let sx=0,sy=0,st=0,dx=0,sw=0,lock=null,busy=false;
@@ -448,7 +441,7 @@ document.addEventListener("submit",ev=>{if(ev.target.id!=="ff")return;ev.prevent
  M.addEventListener("touchcancel",()=>{if(lock==="x"){M.style.transition="transform .18s";M.style.transform=""}lock=null});
 }
 
-async function load(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);D=await r.json();linkSpots();
+async function load(){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);D=await r.json();applyTypes();undoLink();
   {let ch=0;D.events.filter(e=>e.renew==="yearly").forEach(e=>{const k=key(e);if(done.includes(e.id)){done=done.filter(x=>x!==e.id);if(!done.includes(k))done.push(k);ch=1}if(got[e.id]){got[k]=got[e.id];delete got[e.id];ch=1}});if(ch){store.set("pk_done",done);store.set("pk_got",got)}}
   $("#upd").textContent=`資料更新：${D.updated.replace(/^\d{4}-/,"").replace("-","/")}`;drawTL();show(cur())}
  catch(e){$("#upd").textContent="資料載入失敗，請稍後按更新情報";$("#main").innerHTML=`<div class="empty">資料載入失敗（${esc(e.message)}）</div>`}}
