@@ -341,8 +341,12 @@ const kind=p=>TI[p.t]?p.t:((String(p.d||"").match(/^(菇點|花點|探測)/)||[]
 const pocketList=()=>{const hp=store.get("pk_hidepin",[]);return(D.pinned||[]).filter(p=>!hp.includes(p.c)).reverse().sort((a,b)=>(!!b.top)-(!!a.top)).map(p=>({...p,t:kind(p)}))};
 const subItems=v=>v==="fav"?favs:pocketList();
 const subOpen=v=>{const o=store.get("pk_sub_"+v,"菇點");return o===""||SUBS[v].includes(o)?o:"菇點"};
+// 收藏排序：從台灣開始，每次接上離已排好的點最近的一個，同一區的會排在一起（只影響顯示，不改存檔）
+const byNear=L=>{const R=Math.PI/180,xy=f=>String(f.c).split(",").map(Number),dist=([a,b],[c,d])=>{const h=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 2*Math.asin(Math.min(1,Math.sqrt(h)))};
+ const A=L.map(f=>{const q=xy(f);return{f,q,d:q.length===2&&q.every(isFinite)?dist([23.7,121],q):Infinity}}),out=[];
+ while(A.length){let i=0;A.forEach((x,j)=>{if(x.d<A[i].d)i=j});const[x]=A.splice(i,1);out.push(x.f);if(x.d<Infinity)A.forEach(y=>{if(y.d<Infinity)y.d=out.length===1?dist(x.q,y.q):Math.min(y.d,dist(x.q,y.q))})}return out};
 const subPanel=v=>{const o=subOpen(v);if(!o)return`<div class="empty">已收合，點上面的分類展開</div>`;
- const it=subItems(v).filter(f=>f.t===o);return it.length?`<div class="grid">${it.map(f=>spotCard(f,v==="pocket")).join("")}</div>`:`<div class="empty">${v==="fav"?"還沒有收藏"+o:o+"目前沒有待飛的點"}</div>`};
+ const it0=subItems(v).filter(f=>f.t===o),it=v==="fav"?byNear(it0):it0;return it.length?`<div class="grid">${it.map(f=>spotCard(f,v==="pocket")).join("")}</div>`:`<div class="empty">${v==="fav"?"還沒有收藏"+o:o+"目前沒有待飛的點"}</div>`};
 // 類型修正：存在這台裝置（pk_types：座標→類型），蓋過 data.json 的標記
 const typeBtn=(s,ico)=>{const t=kind(s);return`<button type="button" class="chip${ico?" ico":""}" data-cyc="${esc(s.c)}" data-k="${t}" aria-label="${t}，點一下換類型">${ic(TI[t]||"pin")}${ico?"":esc(t)}</button>`};
 const applyTypes=()=>{const m=store.get("pk_types",{}),fix=p=>{if(TI[m[p.c]])p.t=m[p.c]};(D.pinned||[]).forEach(fix);[...(D.daily||[]),...(D.weekly||[])].forEach(x=>(x.spots||[]).forEach(fix))};
