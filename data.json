@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 06:49",
+ "updated": "2027-01-01 06:50",
  "range": [
   "2026-12-01",
   "2027-03-31"
@@ -1500,37 +1500,37 @@
   },
   {
    "date": "2027-01-01",
-   "via": "prefill",
+   "via": "cloud",
    "spots": [
     {
-     "n": "富士見台",
-     "c": "35.239804, 138.799995",
+     "n": "白鹿（White Deer）",
+     "c": "38.3752730, 141.4398010",
      "t": "菇點",
-     "g": "山",
-     "where": "日本・靜岡 富士山南麓",
-     "d": "日本和風系明信片，富士見台菇點。",
-     "src": "Threads @hollypikmin",
-     "url": "https://www.threads.com/@hollypikmin/post/Den4uSBEt6d"
+     "g": "藝術品",
+     "where": "日本・宮城石卷",
+     "d": "牡鹿半島海岸邊約 6 公尺高的純白雄鹿雕塑。",
+     "src": "Threads @pikmin_mira",
+     "url": "https://www.threads.com/@pikmin_mira/post/DaFsUJRgWgV"
     },
     {
-     "n": "樫內八坂神社",
-     "c": "40.081067, 140.783271",
-     "t": "菇點",
-     "g": "神社/寺廟",
-     "where": "日本・秋田",
-     "d": "日本神社主題的菇點明信片。",
+     "n": "愛妻之鐘",
+     "c": "36.590007, 138.510098",
+     "t": "花點",
+     "g": "未分類",
+     "where": "日本・群馬嬬戀村",
+     "d": "鐘系列明信片裡的花點，新年敲鐘很應景。",
      "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "url": "https://www.threads.com/@micoko520/post/Dbas2lHErGZ"
     },
     {
-     "n": "河口湖町富士山（隱藏片）",
-     "c": "35.44414, 138.60025",
+     "n": "橘黃色秋景（隱藏片）",
+     "c": "36.126390, -79.836093",
      "t": "探測",
-     "g": "山",
-     "where": "日本・山梨 河口湖町附近",
-     "d": "富士山隱藏美片，玩家在這個座標拿水果取得。",
+     "g": "未分類",
+     "where": "美國・北卡羅來納",
+     "d": "橘黃色調的秋天隱藏片；先換完附近三個花點再探測。",
      "src": "Threads @pikmin_pufferfish",
-     "url": "https://www.threads.com/@pikmin_pufferfish/post/DXHeHj0GDXD"
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/Ddd9sDrmBty"
     }
    ]
   },
@@ -3024,6 +3024,50 @@
    "src": "Threads @mistylhime",
    "url": "https://www.threads.com/@mistylhime/post/Dhj8lpvo9Xk",
    "added": "2026-12-30"
+  },
+  {
+   "n": "白川郷展望台（合掌村雪景）",
+   "c": "36.263101, 136.908554",
+   "t": "探測",
+   "g": "雪景",
+   "where": "日本・岐阜 白川村 荻町",
+   "d": "探測點，從展望台俯瞰積雪的合掌村；2027 新年框的隱藏片，原作者用一個探測器就掃到。",
+   "src": "Threads @x.__.she",
+   "url": "https://www.threads.com/@x.__.she/post/DhnTbwKHRFH",
+   "added": "2027-01-01"
+  },
+  {
+   "n": "Jetty Sunset Telok Mas（馬六甲夕陽碼頭）",
+   "c": "2.159539, 102.316435",
+   "t": "菇點",
+   "g": "海",
+   "where": "馬來西亞・馬六甲 Telok Mas",
+   "d": "菇點，貼文分享時是巨大蘑菇；夕陽下的木棧碼頭、小船與退潮的海灘。",
+   "src": "Threads @marseus66622",
+   "url": "https://www.threads.com/@marseus66622/post/Dhm_zWTIDSf",
+   "added": "2027-01-01"
+  },
+  {
+   "n": "Intercontinental Hotel（華沙洲際酒店夜景）",
+   "c": "52.232267, 21.002905",
+   "t": "探測",
+   "g": "建築物",
+   "where": "波蘭・華沙 Śródmieście",
+   "d": "探測點，晚霞下的洲際酒店與華沙高樓群夜景；原作者用三隻蠟燭飾品的白皮。",
+   "src": "Threads @jayee._.e",
+   "url": "https://www.threads.com/@jayee._.e/post/DhnGvUWk-q8",
+   "added": "2027-01-01"
+  },
+  {
+   "n": "Praia dos Coqueiros（椰林海灘）",
+   "c": "-16.597166, -39.089280",
+   "t": "探測",
+   "g": "海",
+   "where": "巴西・巴伊亞 特蘭科索",
+   "d": "探測點，藍色天空與暮光下的寧靜海灘；原作者用三隻貝殼飾品的黃皮，2027 新年框。",
+   "src": "Threads @017_lin_yi_qi",
+   "url": "https://www.threads.com/@017_lin_yi_qi/post/DhnD1ASmJTA",
+   "added": "2027-01-01"
   }
  ],
  "weekly": [
