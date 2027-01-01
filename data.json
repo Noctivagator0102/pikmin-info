@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 07:58",
+ "updated": "2027-01-02 06:50",
  "range": [
   "2027-01-01",
   "2027-03-31"
@@ -1581,37 +1581,37 @@
   },
   {
    "date": "2027-01-02",
-   "via": "prefill",
+   "via": "cloud",
    "spots": [
     {
-     "n": "坎莫爾退伍軍人公園",
-     "c": "51.0894920, -115.3653430",
-     "t": "花點",
-     "g": "山",
-     "where": "加拿大・亞伯達 坎莫爾",
-     "d": "可遠眺洛磯山脈三姐妹山，畫面裡還有麋鹿入鏡。",
-     "src": "Threads @pikmin_mira",
-     "url": "https://www.threads.com/@pikmin_mira/post/DZFJCyQgZUO"
-    },
-    {
-     "n": "岩屋本堂大悲閣",
-     "c": "36.3134, 136.4204",
+     "n": "戀人岬 金之鐘",
+     "c": "34.867673, 138.755384",
      "t": "菇點",
-     "g": "神社/寺廟",
-     "where": "日本・石川小松",
-     "d": "岩屋本堂大悲閣的菇點明信片。",
+     "g": "未分類",
+     "where": "日本・靜岡伊豆市",
+     "d": "別名幸福之鐘，玩家說旁邊的花點也不錯，可以一起拿。",
      "src": "Threads @micoko520",
-     "url": "https://www.threads.com/@micoko520/post/DcSQk0vEm16"
+     "url": "https://www.threads.com/@micoko520/post/Dbas2lHErGZ"
     },
     {
-     "n": "澎湖八色海（隱藏片）",
-     "c": "23.3545410, 119.4897056",
+     "n": "蛙神",
+     "c": "36.234521, 137.970920",
+     "t": "花點",
+     "g": "未分類",
+     "where": "日本・長野松本市",
+     "d": "松本市的蛙神花點明信片。",
+     "src": "Threads @wakikicc",
+     "url": "https://www.threads.com/@wakikicc/post/DbzkdqHk9VW"
+    },
+    {
+     "n": "富士山美片 合集6號（隱藏片）",
+     "c": "35.534793, 138.777847",
      "t": "探測",
-     "g": "海",
-     "where": "台灣・澎湖",
-     "d": "澎湖八色海的海景隱藏片，玩家掃一次就拿到。",
-     "src": "Threads @cassie.sinyi",
-     "url": "https://www.threads.com/@cassie.sinyi/post/DYdgfJGgbHS"
+     "g": "山",
+     "where": "日本・山梨",
+     "d": "富士山美片合集裡的一張，打菇或用探測器都能拿。",
+     "src": "Threads @pikmin_pufferfish",
+     "url": "https://www.threads.com/@pikmin_pufferfish/post/DW37-GvmMC0"
     }
    ]
   },
@@ -3256,6 +3256,17 @@
    "d": "探測點，藍色天空與暮光下的寧靜海灘；原作者用三隻貝殼飾品的黃皮，2027 新年框。",
    "src": "Threads @017_lin_yi_qi",
    "url": "https://www.threads.com/@017_lin_yi_qi/post/DhnD1ASmJTA",
+   "added": "2027-01-01"
+  },
+  {
+   "n": "Országház（布達佩斯國會大廈）",
+   "c": "47.506898, 19.046863",
+   "t": "探測",
+   "g": "建築物",
+   "where": "匈牙利・布達佩斯 District V",
+   "d": "探測點，暮色烏雲下點燈的國會大廈與多瑙河倒影；原作者用三隻香腸飾品的白皮，2027 新年框。",
+   "src": "Threads @93bpm_",
+   "url": "https://www.threads.com/@93bpm_/post/Dhoe1qNj67D",
    "added": "2027-01-01"
   }
  ],
